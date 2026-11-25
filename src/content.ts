@@ -1,5 +1,3 @@
-export const BANK_COUNT = 10;
-
 export const BANKS = [
   'Т-Банк',
   'ВТБ',

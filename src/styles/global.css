@@ -806,16 +806,9 @@ body.menu-open {
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--surface);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 18px;
+  line-height: 28px;
   font-weight: 600;
-}
-
-.bank-tile small {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  color: var(--text-muted);
 }
 
 .phone-feed {
