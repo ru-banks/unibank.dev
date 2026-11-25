@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Страница не найдена" noindex current="/404">
+  <section class="not-found">
+    <p class="caption-1 text-faint">404</p>
+    <h1 class="heading-1">Такой страницы нет</h1>
+    <p class="body-3 text-muted" style="max-width: 480px">
+      Возможно, ссылка устарела или в адресе опечатка. Начните с главной: там
+      возможности, каталог банков и методика проверки безопасности.
+    </p>
+    <div class="hero-actions" style="justify-content: center">
+      <a class="btn btn-primary" href="/">
+        На главную
+        <Icon name="arrow-right" size={20} />
+      </a>
+      <a class="link body-2" href="/security">
+        Проверка безопасности
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+</Base>

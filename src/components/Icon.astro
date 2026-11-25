@@ -1,0 +1,27 @@
+---
+import { ICONS, type IconName } from '../icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  size?: 16 | 18 | 20 | 24 | 32;
+  label?: string;
+}
+
+const { name, class: className = '', size = 20, label } = Astro.props;
+const decorative = !label;
+---
+
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 256 256"
+  fill="currentColor"
+  aria-hidden={decorative ? 'true' : undefined}
+  role={decorative ? undefined : 'img'}
+  focusable="false"
+>
+  {label && <title>{label}</title>}
+  <path d={ICONS[name]} />
+</svg>

@@ -1,0 +1,633 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config';
+import { BANKS, FAQ } from '../content';
+
+const tagline = 'Ваши деньги видны целиком. И остаются только у вас.';
+const taglineWords = tagline.split(' ');
+
+const platforms = [
+  { ...SITE.downloads.android, key: 'android' },
+  { ...SITE.downloads.ios, key: 'ios' },
+  { ...SITE.downloads.web, key: 'web' },
+];
+
+const specSample = `{
+  "schema": 1,
+  "id": "my-bank",
+  "version": "1.0.0",
+  "meta": { "name": "Мой банк" },
+  "baseUrl": "https://api.my-bank.example",
+  "hosts": ["api.my-bank.example"],
+  "auth": {
+    "start": "phone",
+    "steps": { … }
+  },
+  "read": { "accounts": { … } }
+}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      inLanguage: 'ru',
+      description: SITE.description,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: SITE.name,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Android, iOS, Web',
+      isAccessibleForFree: true,
+      description: SITE.description,
+      url: SITE.url,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<Base title={SITE.name} current="/" schema={schema}>
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow caption-1">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Неофициальный клиент · Android, iOS и веб
+        </p>
+
+        <h1 class="heading-1 hero-title">Все ваши банки<br />в одном приложении</h1>
+
+        <p class="hero-sub">
+          Счета, карты и операции из разных банков в одной ленте. Без общего
+          сервера: сессии и данные остаются на вашем устройстве.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">
+            Скачать приложение
+            <Icon name="download-simple" size={20} />
+          </a>
+          <a class="link body-2" href="/security">
+            Как проверить безопасность
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <ul class="hero-proof">
+          <li>Без собственного бэкенда</li>
+          <li class="sep" aria-hidden="true">·</li>
+          <li>Секреты в Keychain и Keystore</li>
+          <li class="sep" aria-hidden="true">·</li>
+          <li>Каталог с подписью Ed25519</li>
+        </ul>
+      </div>
+
+      <div class="phone-stage">
+        <div
+          class="phone"
+          role="img"
+          aria-label="Экран приложения: общий баланс 1 284 730 рублей и лента операций из четырёх банков"
+        >
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>9:41</span>
+              <span>UniBank</span>
+            </div>
+
+            <div class="phone-balance">
+              <span class="caption-2 text-muted">Общий баланс</span>
+              <span class="phone-amount">1 284 730 ₽</span>
+              <span class="caption-5 text-faint">4 банка · обновлено в 9:38</span>
+            </div>
+
+            <div class="phone-banks" aria-hidden="true">
+              <div class="bank-tile"><span>Т</span><small>Т</small></div>
+              <div class="bank-tile"><span>С</span><small>С</small></div>
+              <div class="bank-tile"><span>А</span><small>А</small></div>
+              <div class="bank-tile"><span>В</span><small>В</small></div>
+            </div>
+
+            <div class="phone-feed">
+              <span class="feed-label">Сегодня</span>
+
+              <div class="feed-row">
+                <span class="feed-icon" aria-hidden="true">
+                  <Icon name="cards" size={18} />
+                </span>
+                <span class="feed-text">
+                  <span class="feed-name">Пятёрочка</span>
+                  <span class="feed-meta">Покупка · Т-Банк</span>
+                </span>
+                <span class="feed-amount">− 1 240 ₽</span>
+              </div>
+
+              <div class="feed-row">
+                <span class="feed-icon" aria-hidden="true">
+                  <Icon name="bank" size={18} />
+                </span>
+                <span class="feed-text">
+                  <span class="feed-name">Зарплата</span>
+                  <span class="feed-meta">Поступление · СберБанк</span>
+                </span>
+                <span class="feed-amount is-in">+ 45 000 ₽</span>
+              </div>
+
+              <div class="feed-row">
+                <span class="feed-icon" aria-hidden="true">
+                  <Icon name="arrows-left-right" size={18} />
+                </span>
+                <span class="feed-text">
+                  <span class="feed-name">Перевод себе</span>
+                  <span class="feed-meta">ВТБ → Т-Банк · не расход</span>
+                </span>
+                <span class="feed-amount">25 000 ₽</span>
+              </div>
+
+              <div class="feed-row">
+                <span class="feed-icon" aria-hidden="true">
+                  <Icon name="wallet" size={18} />
+                </span>
+                <span class="feed-text">
+                  <span class="feed-name">Яндекс Go</span>
+                  <span class="feed-meta">Поездка · Альфа-Банк</span>
+                </span>
+                <span class="feed-amount">− 389 ₽</span>
+              </div>
+            </div>
+
+            <div class="phone-tabs" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tagline reveal ================= -->
+  <section class="tagline-section" aria-label="Обещание продукта">
+    <div class="container">
+      <p class="tagline" data-tagline>
+        <span class="visually-hidden">{tagline}</span>
+        {taglineWords.map((word, i) => (
+          <span class="word" aria-hidden="true">{word}{i < taglineWords.length - 1 ? ' ' : ''}</span>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= Problem → solution ================= -->
+  <section class="section" id="vozmozhnosti">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow caption-1">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Зачем это нужно
+        </p>
+        <h2 class="heading-2">Пять банков. Пять приложений. Одна усталость.</h2>
+        <p class="body-3 text-muted">
+          Чтобы понять, сколько у вас денег, нужно открыть каждое приложение,
+          сложить балансы и вспомнить, что уже списалось. UniBank собирает это
+          в одном месте, не забирая данные к себе.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="stack-200 reveal">
+          <h3 class="title-2 text-muted">Что не так</h3>
+          <ul class="pain-list">
+            <li class="pain-item">
+              <Icon name="x" size={18} />
+              <span class="body-3">Балансы приходится складывать в голове или в таблице.</span>
+            </li>
+            <li class="pain-item">
+              <Icon name="x" size={18} />
+              <span class="body-3">Перевод между своими счетами выглядит как расход в двух банках.</span>
+            </li>
+            <li class="pain-item">
+              <Icon name="x" size={18} />
+              <span class="body-3">Кэшбэк и категории живут в разных приложениях и в разных форматах.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="result-panel reveal" style="--reveal-delay:1">
+          <div class="result-row">
+            <div>
+              <p class="caption-2 text-muted">Общий баланс</p>
+              <p class="result-amount">1 284 730 ₽</p>
+            </div>
+            <span class="pill pill-accent">4 банка</span>
+          </div>
+          <div class="hairline" style="margin-block: var(--s-100)"></div>
+          <div class="result-row">
+            <span class="body-6 text-muted">Свои переводы</span>
+            <span class="pill">не в расходах</span>
+          </div>
+          <div class="result-row">
+            <span class="body-6 text-muted">Валюты</span>
+            <span class="pill">каждая в своей</span>
+          </div>
+          <div class="result-row">
+            <span class="body-6 text-muted">Данные</span>
+            <span class="pill">на устройстве</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Benefits ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Что вы получаете</h2>
+        <p class="body-3 text-muted">
+          Не ещё один банк, а общий слой поверх тех, что у вас уже есть.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card reveal">
+          <span class="card-icon"><Icon name="bank" size={24} /></span>
+          <h3 class="heading-6">Один общий баланс</h3>
+          <p class="body-3">
+            Счета, вклады и карты из всех подключённых банков в одной сводке.
+            Валюты не складываются в рубли: каждая показана в своей.
+          </p>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay:1">
+          <span class="card-icon"><Icon name="list" size={24} /></span>
+          <h3 class="heading-6">Одна лента операций</h3>
+          <p class="body-3">
+            Покупки и переводы из разных банков идут подряд. Переводы между
+            своими счетами связываются в пары и не считаются расходом.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-icon"><Icon name="sparkle" size={24} /></span>
+          <h3 class="heading-6">Кэшбэк без переключений</h3>
+          <p class="body-3">
+            Категории, прогресс и выбор кэшбэка там, где банк отдаёт эти данные.
+            Остальные банки просто не показывают лишних экранов.
+          </p>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay:1">
+          <span class="card-icon"><Icon name="lock-key" size={24} /></span>
+          <h3 class="heading-6">Данные остаются у вас</h3>
+          <p class="body-3">
+            Приложение ходит в банки напрямую. Своего сервера с пользовательскими
+            данными нет: только публичный каталог со спецификациями.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= How it works ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Три шага</h2>
+        <p class="body-3 text-muted">
+          Вход проходит по правилам банка, а не по упрощённой схеме.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num">1</span>
+          <h3 class="heading-6">Добавьте банк</h3>
+          <p class="body-3">
+            Выберите банк из каталога. Спецификация приезжает из подписанного
+            каталога и проверяется по хэшу.
+          </p>
+        </article>
+
+        <article class="step reveal" style="--reveal-delay:1">
+          <span class="step-num">2</span>
+          <h3 class="heading-6">Войдите как обычно</h3>
+          <p class="body-3">
+            Телефон, код из СМС, пароль или подтверждение в приложении банка.
+            UniBank проводит вас по шагам, которые требует банк.
+          </p>
+        </article>
+
+        <article class="step reveal" style="--reveal-delay:2">
+          <span class="step-num">3</span>
+          <h3 class="heading-6">Смотрите всё вместе</h3>
+          <p class="body-3">
+            Балансы и операции появляются в общей ленте. Пароли не сохраняются,
+            а сессия лежит в защищённом хранилище устройства.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Proof: how it is built + catalog ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Как это устроено</h2>
+        <p class="body-3 text-muted">
+          Четыре решения, которые можно проверить по коду, APK или сетевому
+          трафику.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <article class="fact reveal">
+          <span class="card-icon"><Icon name="globe" size={24} /></span>
+          <h3 class="title-1">Нет общего сервера</h3>
+          <p class="body-6">
+            Запросы идут с устройства прямо в банк. Своего сервера с
+            пользовательскими данными у проекта нет.
+          </p>
+        </article>
+
+        <article class="fact reveal" style="--reveal-delay:1">
+          <span class="card-icon"><Icon name="file-code" size={24} /></span>
+          <h3 class="title-1">Банк описан данными</h3>
+          <p class="body-6">
+            Вход, запросы и разбор ответов живут в спецификации JSON. Кода
+            конкретного банка в приложении нет.
+          </p>
+        </article>
+
+        <article class="fact reveal">
+          <span class="card-icon"><Icon name="seal-check" size={24} /></span>
+          <h3 class="title-1">Каталог подписан</h3>
+          <p class="body-6">
+            Приложение принимает только спецификации с подписью Ed25519 и
+            сверяет хэш каждого файла перед запуском.
+          </p>
+        </article>
+
+        <article class="fact reveal" style="--reveal-delay:1">
+          <span class="card-icon"><Icon name="lock-key" size={24} /></span>
+          <h3 class="title-1">Секреты отдельно</h3>
+          <p class="body-6">
+            Токены лежат в Keychain или Keystore. Кэш счетов можно удалить в
+            любой момент без потери доступа к банку.
+          </p>
+        </article>
+      </div>
+
+      <div class="hairline"></div>
+
+      <div class="stack-200 reveal">
+        <div class="result-row">
+          <h3 class="heading-5">10 банков в каталоге</h3>
+          <a class="link body-6" href={SITE.links.catalogIndex} rel="noopener">
+            Статусы в каталоге
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+        <div class="phone-banks" style="flex-wrap: wrap; gap: var(--s-75)">
+          {BANKS.map((bank) => (
+            <span class="pill">{bank}</span>
+          ))}
+        </div>
+        <p class="body-6 text-faint">
+          Все банки в статусе beta: часть проверена живым входом, часть на
+          записанных ответах. Состав каталога обновляется без переустановки
+          приложения.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Download ================= -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Скачать приложение</h2>
+        <p class="body-3 text-muted">
+          Нативная сборка надёжнее веба: браузер не ограничивает запросы к
+          банкам политикой CORS.
+        </p>
+      </div>
+
+      <div class="download-grid">
+        {platforms.map((platform, i) => (
+          <article class="download-card reveal" style={`--reveal-delay:${i}`}>
+            <h3 class="heading-5">{platform.label}</h3>
+            <p class="download-note body-6">{platform.note}</p>
+            {platform.url ? (
+              <a class="btn btn-primary" href={platform.url}>
+                Скачать
+                <Icon name="download-simple" size={20} />
+              </a>
+            ) : platform.key === 'android' ? (
+              <a
+                class="btn btn-primary"
+                href={`mailto:${SITE.email}?subject=${encodeURIComponent('Сборка UniBank для Android')}`}
+              >
+                Запросить сборку
+                <Icon name="arrow-right" size={20} />
+              </a>
+            ) : (
+              <span class="btn btn-secondary" aria-disabled="true">Ссылка готовится</span>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <div class="note note-accent reveal" style="margin-top: var(--s-300)">
+        <Icon name="info" size={20} />
+        <p class="body-6">
+          Публичная ссылка на сборку появится здесь. Пока её нет, сборку можно
+          запросить письмом на <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          Бесплатно, без регистрации и без собственного сервера.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Add a bank ================= -->
+  <section class="section" id="dobavit-bank">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Как добавить свой банк</h2>
+        <p class="body-3 text-muted">
+          Банк в UniBank — это не код, а спецификация: JSON, в котором описано,
+          как войти, какие запросы отправить и как разобрать ответ. Её может
+          собрать любой, у кого есть аккаунт в этом банке.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="flow">
+          <article class="flow-item reveal">
+            <span class="flow-icon"><Icon name="magnifying-glass" size={20} /></span>
+            <div>
+              <h3 class="title-1">Проверьте каталог</h3>
+              <p class="body-6">
+                Возможно, банк уже есть или кто-то начал работу. Откройте issue,
+                чтобы не дублировать разбор.
+              </p>
+            </div>
+          </article>
+
+          <article class="flow-item reveal">
+            <span class="flow-icon"><Icon name="bank" size={20} /></span>
+            <div>
+              <h3 class="title-1">Разберите протокол</h3>
+              <p class="body-6">
+                Нужны вход, продление сессии, проверка сессии, счета с балансами
+                и история операций. Источник истины — ответ банка, а не догадка
+                по коду.
+              </p>
+            </div>
+          </article>
+
+          <article class="flow-item reveal">
+            <span class="flow-icon"><Icon name="file-code" size={20} /></span>
+            <div>
+              <h3 class="title-1">Соберите спецификацию</h3>
+              <p class="body-6">
+                Формат schema 1, без токенов, cookie, номеров счетов и
+                персональных данных. Пути проверяются на реальных обезличенных
+                ответах.
+              </p>
+            </div>
+          </article>
+
+          <article class="flow-item reveal">
+            <span class="flow-icon"><Icon name="terminal-window" size={20} /></span>
+            <div>
+              <h3 class="title-1">Пришлите pull request</h3>
+              <p class="body-6">
+                Спецификация и заметка о протоколе. После ревью и живого прогона
+                банк появляется в каталоге, а приложение получает его без
+                обновления.
+              </p>
+            </div>
+          </article>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-secondary" href={SITE.links.catalogIssues} rel="noopener">
+              Открыть issue
+              <Icon name="arrow-right" size={20} />
+            </a>
+          </div>
+        </div>
+
+        <div class="stack-300 reveal" style="--reveal-delay:1">
+          <div class="code-card">
+            <div class="code-head">
+              <span class="caption-4 text-faint">my-bank.spec.json</span>
+              <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+            <pre class="code-body"><code>{specSample}</code></pre>
+          </div>
+
+          <div class="note note-warning">
+            <Icon name="warning" size={20} />
+            <p class="body-6">
+              Разбирайте только свой аккаунт. Не прикладывайте к issue и pull
+              request токены, cookie, номера счетов и персональные данные: они
+              остаются в истории GitHub навсегда.
+            </p>
+          </div>
+
+          <div class="stack-100">
+            <a class="link body-5" href={SITE.links.catalogProcess} rel="noopener">
+              Полный процесс от issue до публикации
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a class="link body-5" href={SITE.links.catalogSpec} rel="noopener">
+              Язык спецификаций schema 1
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a class="link body-5" href={SITE.links.catalogExample} rel="noopener">
+              Пример спецификации для демонстрационного банка
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Security teaser ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="banner reveal">
+        <div>
+          <h2 class="heading-3">Проверьте, а не верьте</h2>
+          <p class="body-3">
+            APK можно разобрать: посмотреть разрешения, найти все сетевые адреса
+            и проверить, куда уходят данные. Мы описали, как сделать это с
+            помощью агента с ИИ и получить вердикт, который можно показать
+            другому человеку.
+          </p>
+        </div>
+        <a class="btn btn-secondary" href="/security">
+          Методика проверки
+          <Icon name="arrow-right" size={20} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Вопросы</h2>
+        <p class="body-3 text-muted">
+          Коротко о том, что чаще всего спрашивают перед установкой.
+        </p>
+      </div>
+
+      <div class="faq">
+        {FAQ.map((item) => (
+          <details class="faq-item">
+            <summary>
+              {item.q}
+              <Icon name="caret-right" size={20} />
+            </summary>
+            <p class="faq-answer body-3">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Final CTA ================= -->
+  <section class="cta container reveal">
+    <h2 class="heading-2">Все ваши банки в одном приложении</h2>
+    <p class="body-3">
+      Один экран вместо пяти. Данные остаются на устройстве, а приложение можно
+      проверить самостоятельно.
+    </p>
+    <div class="hero-actions" style="justify-content: center">
+      <a class="btn btn-primary" href="#download">
+        Скачать приложение
+        <Icon name="download-simple" size={20} />
+      </a>
+      <a class="link body-2" href="/security">
+        Как проверить безопасность
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+</Base>

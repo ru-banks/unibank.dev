@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Производные ассеты: собираются scripts/assets.mjs на каждом билде
+public/brand/
+public/favicon-16.png
+public/favicon-32.png
+public/apple-touch-icon.png
+public/og.png
+public/apk-audit-prompt.md

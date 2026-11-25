@@ -1,0 +1,73 @@
+---
+const links = [
+  { href: '/#vozmozhnosti', label: 'Возможности' },
+  { href: '/#dobavit-bank', label: 'Как добавить банк' },
+  { href: '/security', label: 'Безопасность', page: '/security' },
+  { href: '/#faq', label: 'Вопросы' },
+];
+
+const { current = '/' } = Astro.props;
+const isCurrent = (page?: string) => (page ? current === page : false);
+---
+
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Основная навигация">
+    <a class="brand" href="/" aria-label="UniBank, на главную">
+      <img src="/brand/app-icon-192.png" width="28" height="28" alt="" />
+      <span>UniBank</span>
+    </a>
+
+    <div class="nav-links">
+      {links.map((link) => (
+        <a
+          class="nav-link"
+          href={link.href}
+          aria-current={isCurrent(link.page) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <a class="btn btn-primary btn-sm nav-cta" href="/#download">
+      Скачать приложение
+    </a>
+
+    <button
+      class="nav-burger"
+      type="button"
+      aria-label="Открыть меню"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </nav>
+</div>
+
+<div
+  class="menu"
+  id="mobile-menu"
+  data-menu
+  data-open="false"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Меню"
+>
+  <nav aria-label="Меню">
+    {links.map((link, i) => (
+      <a class="menu-link" href={link.href} style={`--i:${i}`} data-menu-link>
+        {link.label}
+        <svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z" />
+        </svg>
+      </a>
+    ))}
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-primary" href="/#download" data-menu-link>Скачать приложение</a>
+    <p class="caption-2 text-faint">Неофициальный клиент. Не связан с банками.</p>
+  </div>
+</div>

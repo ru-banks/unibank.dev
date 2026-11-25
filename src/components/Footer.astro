@@ -1,0 +1,46 @@
+---
+import { SITE } from '../config';
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="UniBank, на главную">
+          <img src="/brand/app-icon-192.png" width="28" height="28" alt="" />
+          <span>UniBank</span>
+        </a>
+        <p class="body-6 text-muted">
+          Неофициальный клиент для своих счетов. Не связан с банками и не
+          поддерживается ими.
+        </p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="caption-4 text-faint">Продукт</p>
+          <a href="/#vozmozhnosti">Возможности</a>
+          <a href="/#download">Скачать</a>
+          <a href="/security">Проверка безопасности</a>
+        </div>
+        <div class="footer-col">
+          <p class="caption-4 text-faint">Проект</p>
+          <a href="/#dobavit-bank">Как добавить банк</a>
+          <a href={SITE.links.catalog} rel="noopener">Каталог банков</a>
+          <a href={SITE.links.catalogSpec} rel="noopener">Язык спецификаций</a>
+        </div>
+        <div class="footer-col">
+          <p class="caption-4 text-faint">Документы</p>
+          <a href="/privacy">Конфиденциальность</a>
+          <a href="/terms">Условия использования</a>
+          <a href="/disclaimer">Отказ от ответственности</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="caption-5">© 2026 UniBank. Логотипы и названия банков принадлежат их владельцам.</p>
+      <p class="caption-5">Сделано для своих счетов.</p>
+    </div>
+  </div>
+</footer>

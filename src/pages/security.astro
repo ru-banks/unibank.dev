@@ -1,0 +1,539 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import auditPrompt from '../audit-prompt.md?raw';
+
+const securityFaq = [
+  {
+    q: 'Можно ли проверить приложение без живого аккаунта?',
+    a: 'Да. Статический разбор показывает разрешения, сетевые адреса, сторонние SDK, способ хранения секретов и механизм обновлений. Динамическая проверка с реальным входом добавляет уверенности, но требует своего аккаунта и отдельного устройства.',
+  },
+  {
+    q: 'Заменит ли такая проверка антивирус?',
+    a: 'Нет. Антивирус ищет известные сигнатуры, а этот разбор отвечает на вопрос «куда уходят данные и что приложение делает с секретами». Это разные проверки, и лучше делать обе.',
+  },
+  {
+    q: 'Что делать, если агент с ИИ ошибся?',
+    a: 'Проверять вывод по артефактам: строка в dex, домен в манифесте, файл конфигурации. Если доказательства нет, вывод помечается как предположение. Спорные места лучше показать второму человеку или второму агенту с другим промптом.',
+  },
+  {
+    q: 'Нужно ли для этого публиковать исходный код?',
+    a: 'Нет. APK содержит манифест, ресурсы, байткод и нативные библиотеки. Этого достаточно, чтобы проверить сеть, хранилище и обновления. Исходный код упрощает разбор, но не заменяет проверку собранного артефакта.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'HowTo',
+      name: 'Как проверить приложение для Android с помощью ИИ',
+      description:
+        'Пошаговая методика проверки APK: хэш, манифест, сетевые адреса, хранилище секретов, обновления и вердикт.',
+      totalTime: 'PT45M',
+      tool: [
+        { '@type': 'HowToTool', name: 'apktool' },
+        { '@type': 'HowToTool', name: 'jadx' },
+        { '@type': 'HowToTool', name: 'агент с доступом к терминалу' },
+      ],
+      step: [
+        {
+          '@type': 'HowToStep',
+          name: 'Зафиксируйте хэш APK',
+          text: 'Посчитайте SHA-256 и сравните с опубликованным значением.',
+        },
+        {
+          '@type': 'HowToStep',
+          name: 'Распакуйте и разберите манифест',
+          text: 'Посмотрите разрешения, exported компоненты, allowBackup и cleartext.',
+        },
+        {
+          '@type': 'HowToStep',
+          name: 'Соберите все сетевые адреса',
+          text: 'Классифицируйте домены: банки, каталог, обновления, аналитика, неизвестные.',
+        },
+        {
+          '@type': 'HowToStep',
+          name: 'Проверьте хранение секретов',
+          text: 'Убедитесь, что токены не лежат в открытом виде и не попадают в логи.',
+        },
+        {
+          '@type': 'HowToStep',
+          name: 'Проверьте обновления',
+          text: 'Выясните, исполняет ли приложение код из сети и проверяется ли подпись.',
+        },
+        {
+          '@type': 'HowToStep',
+          name: 'Соберите вердикт',
+          text: 'Отделите факты от предположений и перечислите остаточные риски.',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: securityFaq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<Base
+  title="Как проверить приложение с помощью ИИ"
+  description="Методика проверки APK: от хэша и манифеста до сетевых адресов, хранилища секретов и вердикта. Готовый промпт для агента с ИИ."
+  current="/security"
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow caption-1">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Методика · 30–60 минут · без живого аккаунта
+      </p>
+      <h1 class="heading-1">Как проверить приложение с помощью ИИ</h1>
+      <p>
+        Возьмите APK, отдайте его агенту с ИИ и пройдите по шагам: манифест, сеть,
+        хранилище секретов, обновления. В конце будет вердикт, который можно
+        показать другому человеку.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/apk-audit-prompt.md" download>
+          Скачать промпт для агента
+          <Icon name="download-simple" size={20} />
+        </a>
+        <a class="link body-2" href="/#download">
+          Скачать приложение
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="note note-warning reveal">
+      <Icon name="warning" size={20} />
+      <p class="body-6">
+        ИИ ускоряет разбор, но не заменяет проверку. Агент может ошибиться,
+        пропустить нативную библиотеку или принять чужой домен за банковский.
+        Ниже отмечено, где нужен человек, а готовый промпт требует помечать
+        факты, предположения и непроверенные места.
+      </p>
+    </div>
+  </div>
+
+  <!-- What you need -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-3">Что понадобится</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="card-icon"><Icon name="device-mobile" size={24} /></span>
+          <h3 class="title-1">APK из официального источника</h3>
+          <p class="body-6">
+            Файл, который вы собираетесь установить. Не пересобранный «кем-то в
+            телеграме» и не старая версия с неизвестного зеркала.
+          </p>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay:1">
+          <span class="card-icon"><Icon name="terminal-window" size={24} /></span>
+          <h3 class="title-1">Агент с терминалом</h3>
+          <p class="body-6">
+            Claude Code, Codex, OpenCode или другой агент, который умеет
+            запускать команды и читать файлы в отдельной папке.
+          </p>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay:2">
+          <span class="card-icon"><Icon name="magnifying-glass" size={24} /></span>
+          <h3 class="title-1">Изолированная папка</h3>
+          <p class="body-6">
+            Пустая директория без ваших ключей и документов. Для динамики —
+            отдельный эмулятор или телефон без личных аккаунтов.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section">
+    <div class="container" style="max-width: 900px">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Методика</h2>
+        <p class="body-3 text-muted">
+          Семь шагов от файла до вердикта. Команды рассчитаны на macOS и Linux;
+          на Windows замените <code class="inline-code">shasum</code> на
+          <code class="inline-code">certutil</code>.
+        </p>
+      </div>
+
+      <article class="step-card reveal">
+        <span class="step-num">0</span>
+        <div>
+          <h3 class="heading-5">Зафиксируйте артефакт</h3>
+          <p class="body-3">
+            Хэш связывает вердикт с конкретным файлом. Если завтра кто-то
+            пришлёт «ту же сборку», вы сможете проверить, что это она.
+          </p>
+          <pre class="cmd"><code>shasum -a 256 unibank.apk</code></pre>
+          <p class="body-6 text-faint" style="margin-top: var(--s-100)">
+            Сравните значение с опубликованным. Несовпадение — стоп.
+          </p>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">1</span>
+        <div>
+          <h3 class="heading-5">Отдайте агенту папку, а не аккаунт</h3>
+          <p class="body-3">
+            Положите APK в пустую директорию и запустите агента там. В промпте
+            запретите вводить реальные номера, пароли и коды, публиковать
+            секреты и обходить защиту банка.
+          </p>
+          <p class="body-6 text-faint">
+            Готовый промпт ниже включает эти правила и формат отчёта.
+          </p>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">2</span>
+        <div>
+          <h3 class="heading-5">Разберите манифест</h3>
+          <p class="body-3">
+            Агент распакует APK и выпишет разрешения, exported компоненты,
+            <code class="inline-code">allowBackup</code>,
+            <code class="inline-code">debuggable</code> и
+            <code class="inline-code">cleartext</code>. Опасное разрешение само по
+            себе не делает приложение плохим: важен вопрос «зачем».
+          </p>
+          <pre class="cmd"><code>apktool d -f -o audit/apktool unibank.apk
+jadx -d audit/jadx unibank.apk</code></pre>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">3</span>
+        <div>
+          <h3 class="heading-5">Соберите все сетевые адреса</h3>
+          <p class="body-3">
+            Домены берутся из манифеста, ресурсов, dex, нативных библиотек и
+            бандла JavaScript. Каждый адрес классифицируется: банк, каталог, обновления,
+            аналитика, неизвестно.
+          </p>
+          <pre class="cmd"><code>grep -rhoE "https?://[a-zA-Z0-9._~:/?#@!$&'()*+,;=%-]+" \
+  audit/apktool audit/jadx audit/raw/assets | sort -u</code></pre>
+          <p class="body-6 text-faint" style="margin-top: var(--s-100)">
+            Красный флаг: неизвестный домен получает токен, телефон или историю
+            операций.
+          </p>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">4</span>
+        <div>
+          <h3 class="heading-5">Проверьте, где лежат секреты</h3>
+          <p class="body-3">
+            Токены должны быть в Keychain или Keystore, а не в открытом
+            AsyncStorage, SharedPreferences или SQLite. Пароли, PIN и коды из
+            СМС не должны сохраняться вообще.
+          </p>
+          <p class="body-6 text-faint">
+            Агент ищет обращения к хранилищам, логи и настройку бэкапов. Это
+            место, где статический разбор особенно полезен: код виден, а
+            поведение проверяется на тестовом аккаунте.
+          </p>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">5</span>
+        <div>
+          <h3 class="heading-5">Проверьте обновления</h3>
+          <p class="body-3">
+            Отдельный вопрос: исполняет ли приложение код, скачанный из сети, и
+            проверяется ли подпись. Данные, которые интерпретируются движком,
+            безопаснее произвольного JavaScript или DEX из интернета.
+          </p>
+          <p class="body-6 text-faint">
+            Для UniBank проверьте, что спецификации банков остаются данными, а
+            список хостов ограничен allowlist. Если найдено исполнение
+            произвольного кода из каталога, это красный флаг.
+          </p>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">6</span>
+        <div>
+          <h3 class="heading-5">Соберите вердикт</h3>
+          <p class="body-3">
+            Хороший отчёт отделяет факты от предположений и честно перечисляет
+            непроверенное. «Не проверено» — нормальный результат, а не провал.
+          </p>
+          <div class="note note-accent" style="margin-top: var(--s-200)">
+            <Icon name="info" size={20} />
+            <p class="body-6">
+              Формат отчёта и критерии вердикта уже есть в промпте. Скачайте его
+              и передайте агенту вместе с путём к APK.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Prompt -->
+  <section class="section-tight" id="prompt">
+    <div class="container" style="max-width: 900px">
+      <div class="section-head reveal">
+        <h2 class="heading-3">Готовый промпт</h2>
+        <p class="body-3 text-muted">
+          Скопируйте целиком или скачайте файлом. Заполните путь к APK, источник
+          и ожидаемый хэш перед запуском.
+        </p>
+      </div>
+
+      <div class="prompt-box reveal">
+        <div class="prompt-head">
+          <span class="caption-2 text-faint mono">apk-audit-prompt.md</span>
+          <div style="display: flex; gap: var(--s-75); flex-wrap: wrap">
+            <a class="copy-btn" href="/apk-audit-prompt.md" download>
+              <Icon name="download-simple" size={16} />
+              Скачать
+            </a>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy="prompt-text"
+              aria-label="Скопировать текст"
+            >
+              <span class="copy-state copy-default">
+                <Icon name="copy" size={16} />
+                Скопировать
+              </span>
+              <span class="copy-state copy-done">
+                <Icon name="check" size={16} />
+                Скопировано
+              </span>
+              <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+            </button>
+          </div>
+        </div>
+        <pre class="prompt-body" id="prompt-text" tabindex="0">{auditPrompt}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verdicts -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Как читать вердикт</h2>
+        <p class="body-3 text-muted">
+          Три уровня. Оттенки внутри уровня обсуждаются, но красный не становится
+          жёлтым из вежливости.
+        </p>
+      </div>
+
+      <div class="verdict-grid">
+        <article class="verdict reveal">
+          <div class="verdict-head">
+            <span class="dot dot-success" aria-hidden="true"></span>
+            <h3 class="title-1">Зелёный</h3>
+          </div>
+          <p class="body-6">
+            Все адреса объяснены: банки и публичный каталог. Скрытой телеметрии
+            нет. Секреты в защищённом хранилище. Неподписанный код из сети не
+            исполняется.
+          </p>
+        </article>
+
+        <article class="verdict reveal" style="--reveal-delay:1">
+          <div class="verdict-head">
+            <span class="dot dot-warning" aria-hidden="true"></span>
+            <h3 class="title-1">Жёлтый</h3>
+          </div>
+          <p class="body-6">
+            Есть аналитика или необъяснённый домен, но пользовательские данные
+            туда не выглядят отправляемыми. Или часть проверок невозможна из-за
+            обфускации и pinning.
+          </p>
+        </article>
+
+        <article class="verdict reveal" style="--reveal-delay:2">
+          <div class="verdict-head">
+            <span class="dot dot-danger" aria-hidden="true"></span>
+            <h3 class="title-1">Красный</h3>
+          </div>
+          <p class="body-6">
+            Токены, номера или история уходят на неизвестный сервер. Секреты
+            лежат открыто. Исполняется неподписанный код. Разрешения просят без
+            объяснения.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to check in UniBank -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Что проверить именно в UniBank</h2>
+        <p class="body-3 text-muted">
+          Заявленные свойства и способ проверки. Это не готовый вердикт: вердикт
+          появляется только после разбора конкретной сборки.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card reveal">
+          <h3 class="title-1">Нет своего сервера с данными</h3>
+          <p class="body-6">
+            <strong class="text-muted">Заявлено:</strong> запросы идут в банки и в
+            публичный каталог спецификаций.
+          </p>
+          <p class="body-6">
+            <strong class="text-muted">Проверить:</strong> список доменов и то,
+            какие данные уходят на каждый. Неизвестный адрес с токеном — красный
+            флаг.
+          </p>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay:1">
+          <h3 class="title-1">Каталог подписан</h3>
+          <p class="body-6">
+            <strong class="text-muted">Заявлено:</strong> приложение проверяет
+            подпись Ed25519 и хэш каждого файла спецификации.
+          </p>
+          <p class="body-6">
+            <strong class="text-muted">Проверить:</strong> есть ли проверка
+            подписи в коде, что происходит при неверной подписи и можно ли
+            подменить каталог.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h3 class="title-1">Спецификация — это данные</h3>
+          <p class="body-6">
+            <strong class="text-muted">Заявлено:</strong> банк описывается JSON,
+            а движок исполняет фиксированный набор примитивов.
+          </p>
+          <p class="body-6">
+            <strong class="text-muted">Проверить:</strong> нет ли исполнения
+            произвольного JS, DEX или нативного кода из каталога, и ограничены ли
+            хосты allowlist.
+          </p>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay:1">
+          <h3 class="title-1">Секреты в защищённом хранилище</h3>
+          <p class="body-6">
+            <strong class="text-muted">Заявлено:</strong> токены лежат в Keychain
+            или Keystore, пароли не сохраняются, кэш удаляется без потери
+            доступа.
+          </p>
+          <p class="body-6">
+            <strong class="text-muted">Проверить:</strong> нет ли токенов в
+            AsyncStorage, SQLite, логах и бэкапах.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limits -->
+  <section class="section-tight">
+    <div class="container" style="max-width: 900px">
+      <div class="section-head reveal">
+        <h2 class="heading-3">Границы методики</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3 class="title-1">Что ИИ обычно пропускает</h3>
+          <ul class="check-list" style="margin-top: var(--s-100)">
+            <li><Icon name="warning" size={18} /> Нативный код и обфускацию.</li>
+            <li><Icon name="warning" size={18} /> Логику на стороне сервера банка.</li>
+            <li><Icon name="warning" size={18} /> байткод Hermes без полного исходника.</li>
+            <li><Icon name="warning" size={18} /> Ложные совпадения в строках и минифицированном коде.</li>
+          </ul>
+        </div>
+
+        <div class="card reveal" style="--reveal-delay:1">
+          <h3 class="title-1">Что остаётся человеку</h3>
+          <ul class="check-list" style="margin-top: var(--s-100)">
+            <li><Icon name="check" size={18} /> Сверить каждый домен с банком и владельцем.</li>
+            <li><Icon name="check" size={18} /> Проверить поведение на своём тестовом аккаунте.</li>
+            <li><Icon name="check" size={18} /> Прочитать отчёт целиком, а не только вердикт.</li>
+            <li><Icon name="check" size={18} /> Решить, приемлем ли остаточный риск.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note note-warning reveal" style="margin-top: var(--s-300)">
+        <Icon name="warning" size={20} />
+        <p class="body-6">
+          Проверяйте только свои сборки и свои аккаунты. Не перехватывайте чужой
+          трафик, не обходите защиту банка и не публикуйте найденные ключи и
+          персональные данные. Динамический разбор может нарушать условия
+          обслуживания банка: решение принимаете вы.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width: 900px">
+      <div class="section-head reveal">
+        <h2 class="heading-3">Вопросы о проверке</h2>
+      </div>
+
+      <div class="faq">
+        {securityFaq.map((item) => (
+          <details class="faq-item">
+            <summary>
+              {item.q}
+              <Icon name="caret-right" size={20} />
+            </summary>
+            <p class="faq-answer body-3">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta container reveal">
+    <h2 class="heading-2">Проверьте сборку сами</h2>
+    <p class="body-3">
+      Скачайте промпт, откройте агента в пустой папке и получите отчёт с
+      доказательствами. Если что-то не сходится, у вас будет с чем прийти к
+      автору.
+    </p>
+    <div class="hero-actions" style="justify-content: center">
+      <a class="btn btn-primary" href="/apk-audit-prompt.md" download>
+        Скачать промпт
+        <Icon name="download-simple" size={20} />
+      </a>
+      <a class="link body-2" href="/#download">
+        Скачать приложение
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+    <p class="caption-2 text-faint">
+      Методика не даёт гарантий. Она даёт проверяемые факты и понятные границы.
+    </p>
+  </section>
+</Base>
