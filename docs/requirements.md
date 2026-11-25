@@ -33,6 +33,8 @@
   `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS.
 - **Совместимость.** Последние Safari, Chrome, Firefox; без полифилов.
 - **Сборка.** Node 24+, pnpm 12+. Производные ассеты собираются до `astro build`.
+- **Локальный редактор.** `astro-dev-edit` доступен только на dev-сервере,
+  пишет правки в исходники и не попадает в production-сборку.
 
 ## Входные и выходные данные
 

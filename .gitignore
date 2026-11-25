@@ -10,3 +10,9 @@ public/favicon-32.png
 public/apple-touch-icon.png
 public/og.png
 public/apk-audit-prompt.md
+
+# astro-dev-edit (локальные настройки)
+.astro-dev-edit.json
+.env
+.env.*
+!.env.example
