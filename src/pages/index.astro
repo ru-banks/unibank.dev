@@ -68,7 +68,7 @@ const schema = {
           Неофициальный клиент · Android, iOS и веб
         </p>
 
-        <h1 class="heading-1 hero-title">Все ваши банки<br />в одном приложении</h1>
+        <h1 class="display hero-title">Все банки.<br />Один экран.</h1>
 
         <p class="hero-sub">
           Счета, карты и операции из разных банков в одной ленте. Без общего
@@ -111,6 +111,14 @@ const schema = {
               <span class="caption-2 text-muted">Общий баланс</span>
               <span class="phone-amount">1 284 730 ₽</span>
               <span class="caption-5 text-faint">4 банка · обновлено в 9:38</span>
+            </div>
+
+            <div class="phone-cashback">
+              <div>
+                <span class="caption-2 text-muted">Кэшбэк в этом месяце</span>
+                <span class="amount" style="display: block">1 240 ₽</span>
+              </div>
+              <Icon name="sparkle" size={24} />
             </div>
 
             <div class="phone-banks" aria-hidden="true">
@@ -205,9 +213,9 @@ const schema = {
         </p>
       </div>
 
-      <div class="split">
-        <div class="stack-200 reveal">
-          <h3 class="title-2 text-muted">Что не так</h3>
+      <div class="problem-grid">
+        <div class="card card-45 pain-card reveal">
+          <h3 class="heading-4">Что не так</h3>
           <ul class="pain-list">
             <li class="pain-item">
               <Icon name="x" size={18} />
@@ -232,7 +240,7 @@ const schema = {
             </div>
             <span class="pill pill-accent">4 банка</span>
           </div>
-          <div class="hairline" style="margin-block: var(--s-100)"></div>
+          <div class="hairline" style="margin-block: var(--u-3)"></div>
           <div class="result-row">
             <span class="body-6 text-muted">Свои переводы</span>
             <span class="pill">не в расходах</span>
@@ -260,37 +268,37 @@ const schema = {
         </p>
       </div>
 
-      <div class="grid-2">
-        <article class="card reveal">
-          <span class="card-icon"><Icon name="bank" size={24} /></span>
-          <h3 class="heading-6">Один общий баланс</h3>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <span class="icon-tile"><Icon name="bank" size={44} /></span>
+          <h3 class="heading-3">Один общий баланс</h3>
           <p class="body-3">
             Счета, вклады и карты из всех подключённых банков в одной сводке.
             Валюты не складываются в рубли: каждая показана в своей.
           </p>
         </article>
 
-        <article class="card reveal" style="--reveal-delay:1">
-          <span class="card-icon"><Icon name="list" size={24} /></span>
-          <h3 class="heading-6">Одна лента операций</h3>
+        <article class="feature reveal" style="--reveal-delay:1">
+          <span class="icon-tile"><Icon name="list" size={44} /></span>
+          <h3 class="heading-3">Одна лента операций</h3>
           <p class="body-3">
             Покупки и переводы из разных банков идут подряд. Переводы между
             своими счетами связываются в пары и не считаются расходом.
           </p>
         </article>
 
-        <article class="card reveal">
-          <span class="card-icon"><Icon name="sparkle" size={24} /></span>
-          <h3 class="heading-6">Кэшбэк без переключений</h3>
+        <article class="feature reveal">
+          <span class="icon-tile"><Icon name="sparkle" size={44} /></span>
+          <h3 class="heading-3">Кэшбэк без переключений</h3>
           <p class="body-3">
             Категории, прогресс и выбор кэшбэка там, где банк отдаёт эти данные.
             Остальные банки просто не показывают лишних экранов.
           </p>
         </article>
 
-        <article class="card reveal" style="--reveal-delay:1">
-          <span class="card-icon"><Icon name="lock-key" size={24} /></span>
-          <h3 class="heading-6">Данные остаются у вас</h3>
+        <article class="feature reveal" style="--reveal-delay:1">
+          <span class="icon-tile"><Icon name="lock-key" size={44} /></span>
+          <h3 class="heading-3">Данные остаются у вас</h3>
           <p class="body-3">
             Приложение ходит в банки напрямую. Своего сервера с пользовательскими
             данными нет: только публичный каталог со спецификациями.
@@ -313,7 +321,7 @@ const schema = {
       <div class="steps">
         <article class="step reveal">
           <span class="step-num">1</span>
-          <h3 class="heading-6">Добавьте банк</h3>
+          <h3 class="heading-4">Добавьте банк</h3>
           <p class="body-3">
             Выберите банк из каталога. Спецификация приезжает из подписанного
             каталога и проверяется по хэшу.
@@ -322,7 +330,7 @@ const schema = {
 
         <article class="step reveal" style="--reveal-delay:1">
           <span class="step-num">2</span>
-          <h3 class="heading-6">Войдите как обычно</h3>
+          <h3 class="heading-4">Войдите как обычно</h3>
           <p class="body-3">
             Телефон, код из СМС, пароль или подтверждение в приложении банка.
             UniBank проводит вас по шагам, которые требует банк.
@@ -331,7 +339,7 @@ const schema = {
 
         <article class="step reveal" style="--reveal-delay:2">
           <span class="step-num">3</span>
-          <h3 class="heading-6">Смотрите всё вместе</h3>
+          <h3 class="heading-4">Смотрите всё вместе</h3>
           <p class="body-3">
             Балансы и операции появляются в общей ленте. Пароли не сохраняются,
             а сессия лежит в защищённом хранилище устройства.
@@ -400,7 +408,7 @@ const schema = {
             <Icon name="arrow-right" size={16} />
           </a>
         </div>
-        <div class="phone-banks" style="flex-wrap: wrap; gap: var(--s-75)">
+        <div class="pill-row">
           {BANKS.map((bank) => (
             <span class="pill">{bank}</span>
           ))}
@@ -450,7 +458,7 @@ const schema = {
         ))}
       </div>
 
-      <div class="note note-accent reveal" style="margin-top: var(--s-300)">
+      <div class="note note-accent reveal" style="margin-top: var(--u-6)">
         <Icon name="info" size={20} />
         <p class="body-6">
           Публичная ссылка на сборку появится здесь. Пока её нет, сборку можно
@@ -459,7 +467,7 @@ const schema = {
         </p>
       </div>
 
-      <p class="body-6 text-faint reveal" style="margin-top: var(--s-200)">
+      <p class="body-6 text-faint reveal" style="margin-top: var(--u-4)">
         Ранняя версия: банки в статусе beta. Часть проверена живым входом,
         часть на записанных ответах. После изменения API банк может временно
         перестать открываться.
@@ -479,7 +487,7 @@ const schema = {
         </p>
       </div>
 
-      <div class="split">
+      <div class="addbank-layout">
         <div class="flow">
           <article class="flow-item reveal">
             <span class="flow-icon"><Icon name="magnifying-glass" size={20} /></span>
@@ -620,7 +628,7 @@ const schema = {
 
   <!-- ================= Final CTA ================= -->
   <section class="cta container reveal">
-    <h2 class="heading-2">Все ваши банки в одном приложении</h2>
+    <h2 class="display">Все банки.<br />Один экран.</h2>
     <p class="body-3">
       Один экран вместо пяти. Данные остаются на устройстве, а приложение можно
       проверить самостоятельно.

@@ -26,12 +26,12 @@ const icon = await sharp(source).resize(120, 120, { fit: 'cover' }).png().toBuff
 
 const text = `
 <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#000000"/>
-  <rect x="80" y="76" width="64" height="4" rx="2" fill="#0057FF"/>
-  <text x="80" y="300" font-family="Geist, Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="500" fill="#A6ABB7">UniBank</text>
-  <text x="80" y="392" font-family="Geist, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="600" letter-spacing="-1.5" fill="#FFFFFF">Все банки. Один экран.</text>
-  <text x="80" y="456" font-family="Geist, Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="400" fill="#9B9B9B">Счета, карты и операции из разных банков. Данные остаются на устройстве.</text>
-  <text x="80" y="556" font-family="Geist, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="500" fill="#6B6B6B">unibank.dev</text>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="80" y="76" width="64" height="4" rx="2" fill="#5d48db"/>
+  <text x="80" y="300" font-family="Manrope, Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="500" fill="#2e2e2e">UniBank</text>
+  <text x="80" y="392" font-family="Manrope, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="400" letter-spacing="-1.1" fill="#5d48db">Все банки. Один экран.</text>
+  <text x="80" y="456" font-family="Manrope, Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="400" fill="#5f5f5f">Счета, карты и операции из разных банков. Данные остаются на устройстве.</text>
+  <text x="80" y="556" font-family="Manrope, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="400" fill="#6e6e6e">unibank.dev</text>
 </svg>`;
 
 await sharp(Buffer.from(text))

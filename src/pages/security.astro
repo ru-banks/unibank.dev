@@ -184,7 +184,7 @@ const schema = {
             пришлёт «ту же сборку», вы сможете проверить, что это она.
           </p>
           <pre class="cmd"><code>shasum -a 256 unibank.apk</code></pre>
-          <p class="body-6 text-faint" style="margin-top: var(--s-100)">
+          <p class="body-6 text-faint" style="margin-top: var(--u-3)">
             Сравните значение с опубликованным. Несовпадение — стоп.
           </p>
         </div>
@@ -232,7 +232,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
           </p>
           <pre class="cmd"><code>grep -rhoE "https?://[a-zA-Z0-9._~:/?#@!$&'()*+,;=%-]+" \
   audit/apktool audit/jadx audit/raw/assets | sort -u</code></pre>
-          <p class="body-6 text-faint" style="margin-top: var(--s-100)">
+          <p class="body-6 text-faint" style="margin-top: var(--u-3)">
             Красный флаг: неизвестный домен получает токен, телефон или историю
             операций.
           </p>
@@ -281,7 +281,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
             Хороший отчёт отделяет факты от предположений и честно перечисляет
             непроверенное. «Не проверено» — нормальный результат, а не провал.
           </p>
-          <div class="note note-accent" style="margin-top: var(--s-200)">
+          <div class="note note-accent" style="margin-top: var(--u-4)">
             <Icon name="info" size={20} />
             <p class="body-6">
               Формат отчёта и критерии вердикта уже есть в промпте. Скачайте его
@@ -307,7 +307,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
       <div class="prompt-box reveal">
         <div class="prompt-head">
           <span class="caption-2 text-faint mono">apk-audit-prompt.md</span>
-          <div style="display: flex; gap: var(--s-75); flex-wrap: wrap">
+          <div style="display: flex; gap: var(--u-2); flex-wrap: wrap">
             <a class="copy-btn" href="/apk-audit-prompt.md" download>
               <Icon name="download-simple" size={16} />
               Скачать
@@ -463,7 +463,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
       <div class="grid-2">
         <div class="card reveal">
           <h3 class="title-1">Что ИИ обычно пропускает</h3>
-          <ul class="check-list" style="margin-top: var(--s-100)">
+          <ul class="check-list" style="margin-top: var(--u-3)">
             <li><Icon name="warning" size={18} /> Нативный код и обфускацию.</li>
             <li><Icon name="warning" size={18} /> Логику на стороне сервера банка.</li>
             <li><Icon name="warning" size={18} /> байткод Hermes без полного исходника.</li>
@@ -473,7 +473,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
 
         <div class="card reveal" style="--reveal-delay:1">
           <h3 class="title-1">Что остаётся человеку</h3>
-          <ul class="check-list" style="margin-top: var(--s-100)">
+          <ul class="check-list" style="margin-top: var(--u-3)">
             <li><Icon name="check" size={18} /> Сверить каждый домен с банком и владельцем.</li>
             <li><Icon name="check" size={18} /> Проверить поведение на своём тестовом аккаунте.</li>
             <li><Icon name="check" size={18} /> Прочитать отчёт целиком, а не только вердикт.</li>
@@ -482,7 +482,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
         </div>
       </div>
 
-      <div class="note note-warning reveal" style="margin-top: var(--s-300)">
+      <div class="note note-warning reveal" style="margin-top: var(--u-6)">
         <Icon name="warning" size={20} />
         <p class="body-6">
           Проверяйте только свои сборки и свои аккаунты. Не перехватывайте чужой
