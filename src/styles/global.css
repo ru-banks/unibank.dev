@@ -689,6 +689,7 @@ body.menu-open {
 }
 
 .hero-copy {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1768,7 +1769,7 @@ pre {
 
 @media (max-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-600);
   }
 
@@ -1862,7 +1863,7 @@ pre {
   .steps,
   .download-grid,
   .verdict-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-proof .sep {
@@ -1945,6 +1946,13 @@ pre {
   .heading-1 {
     font-size: 30px;
     line-height: 36px;
+  }
+}
+
+@media (max-width: 340px) {
+  .heading-1 {
+    font-size: 24px;
+    line-height: 32px;
   }
 }
 
