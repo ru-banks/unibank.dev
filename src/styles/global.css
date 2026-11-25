@@ -1,5 +1,5 @@
 /* =========================================================================
-   UniBank site — light editorial system
+   Unibank site — light editorial system
    Reference: Hims App style (white canvas, violet display type, pill actions,
    long-spread soft shadows, 30/45/52 radii). Values live in docs/architecture.md.
    ========================================================================= */
@@ -1443,10 +1443,12 @@ body.menu-open {
   text-align: center;
 }
 
+.cta .heading-1,
 .cta .display {
   font-size: 84px;
   line-height: 1.1;
   letter-spacing: -0.017em;
+  color: var(--violet);
 }
 
 .cta p {
@@ -1525,8 +1527,10 @@ body.menu-open {
 
 .download-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--u-5);
+  max-width: 860px;
+  margin-inline: auto;
 }
 
 .download-card {
@@ -1988,6 +1992,7 @@ body.menu-open {
     padding-top: 152px;
   }
 
+  .cta .heading-1,
   .cta .display {
     font-size: 44px;
     line-height: 1.15;
@@ -2082,6 +2087,11 @@ body.menu-open {
     letter-spacing: -0.017em;
   }
 
+  .hero-title {
+    font-size: 32px;
+    line-height: 1.15;
+  }
+
   .hero-sub,
   .page-hero p,
   .lead {
@@ -2131,6 +2141,10 @@ body.menu-open {
 
   .heading-1 {
     font-size: 35px;
+  }
+
+  .hero-title {
+    font-size: 28px;
   }
 
   .heading-2 {

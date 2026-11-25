@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config';
+
+const specSample = `{
+  "schema": 1,
+  "id": "my-bank",
+  "version": "1.0.0",
+  "meta": { "name": "Мой банк" },
+  "baseUrl": "https://api.my-bank.example",
+  "hosts": ["api.my-bank.example"],
+  "auth": {
+    "start": "phone",
+    "steps": { … }
+  },
+  "read": { "accounts": { … } }
+}`;
+
+const steps = [
+  {
+    icon: 'magnifying-glass' as const,
+    title: 'Проверьте каталог',
+    text: 'Возможно, банк уже есть или кто-то начал работу. Откройте issue, чтобы не дублировать разбор.',
+  },
+  {
+    icon: 'bank' as const,
+    title: 'Разберите протокол',
+    text: 'Нужны вход, продление сессии, проверка сессии, счета с балансами и история операций. Источник истины: ответ банка, а не догадка по коду.',
+  },
+  {
+    icon: 'file-code' as const,
+    title: 'Соберите спецификацию',
+    text: 'Формат schema 1, без токенов, cookie, номеров счетов и персональных данных. Пути проверяются на реальных обезличенных ответах.',
+  },
+  {
+    icon: 'terminal-window' as const,
+    title: 'Пришлите pull request',
+    text: 'Спецификация и заметка о протоколе. После ревью и живого прогона банк появляется в каталоге, а приложение получает его без обновления.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Как добавить банк в Unibank',
+  description:
+    'Разбор протокола банка, спецификация schema 1 и публикация в каталоге Unibank.',
+  step: steps.map((step, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: step.title,
+    text: step.text,
+  })),
+};
+---
+
+<Base
+  title="Как добавить банк"
+  description="Как разобрать протокол банка, собрать спецификацию schema 1 и прислать её в каталог Unibank."
+  current="/add-bank"
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow caption-1">Каталог банков</p>
+      <h1 class="heading-1">Как добавить банк</h1>
+      <p>
+        Банк в Unibank описывается спецификацией JSON: в ней указано, как войти,
+        какие запросы отправить и как разобрать ответ. Спецификацию может собрать
+        любой, у кого есть аккаунт в этом банке.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="flow">
+        {steps.map((step, i) => (
+          <article class="flow-item reveal" style={`--reveal-delay:${i}`}>
+            <span class="flow-icon"><Icon name={step.icon} size={32} /></span>
+            <div>
+              <h2 class="title-1">{step.title}</h2>
+              <p class="body-6">{step.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="addbank-layout">
+        <div class="code-card reveal">
+          <div class="code-head">
+            <span class="caption-2 text-muted mono">my-bank.spec.json</span>
+            <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <pre class="code-body"><code>{specSample}</code></pre>
+        </div>
+
+        <div class="note note-warning reveal">
+          <Icon name="warning" size={20} />
+          <p class="body-6">
+            Разбирайте только свой аккаунт. Не прикладывайте к issue и pull
+            request токены, cookie, номера счетов и персональные данные: они
+            остаются в истории GitHub навсегда.
+          </p>
+        </div>
+
+        <div class="links-row reveal">
+          <a class="link body-6" href={SITE.links.catalogProcess} rel="noopener">
+            Полный процесс от issue до публикации
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="link body-6" href={SITE.links.catalogSpec} rel="noopener">
+            Язык спецификаций schema 1
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="link body-6" href={SITE.links.catalogExample} rel="noopener">
+            Пример спецификации для демонстрационного банка
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <div class="hero-actions reveal" style="justify-content: flex-start">
+          <a class="btn btn-primary" href={SITE.links.catalogIssues} rel="noopener">
+            Открыть issue
+            <Icon name="arrow-right" size={20} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

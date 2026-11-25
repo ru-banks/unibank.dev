@@ -1,6 +1,6 @@
 {
-  "name": "UniBank",
-  "short_name": "UniBank",
+  "name": "Unibank",
+  "short_name": "Unibank",
   "description": "Счета, карты и операции из разных банков в одной ленте.",
   "lang": "ru",
   "start_url": "/",

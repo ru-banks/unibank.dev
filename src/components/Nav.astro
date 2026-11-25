@@ -1,7 +1,7 @@
 ---
 const links = [
   { href: '/#vozmozhnosti', label: 'Возможности' },
-  { href: '/#dobavit-bank', label: 'Как добавить банк' },
+  { href: '/add-bank', label: 'Как добавить банк', page: '/add-bank' },
   { href: '/security', label: 'Безопасность', page: '/security' },
   { href: '/#faq', label: 'Вопросы' },
 ];
@@ -12,9 +12,9 @@ const isCurrent = (page?: string) => (page ? current === page : false);
 
 <div class="nav-wrap">
   <nav class="nav" aria-label="Основная навигация">
-    <a class="brand" href="/" aria-label="UniBank, на главную">
+    <a class="brand" href="/" aria-label="Unibank, на главную">
       <img src="/brand/app-icon-192.png" width="28" height="28" alt="" />
-      <span>UniBank</span>
+      <span>Unibank</span>
     </a>
 
     <div class="nav-links">
