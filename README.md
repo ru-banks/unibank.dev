@@ -55,6 +55,13 @@ pnpm check    # astro check
 нет. Когда появится постоянный адрес APK или iOS-сборки, впишите его
 в `url`, и кнопка включится сама.
 
+## Публикация
+
+Сайт собирается и публикуется на GitHub Pages из `ru-banks/unibank.dev`.
+Workflow `.github/workflows/deploy.yml` запускается на каждый пуш в `main`.
+Домен `unibank.dev` задан в `public/CNAME`, DNS и ограничения Pages описаны в
+[`docs/architecture.md`](./docs/architecture.md).
+
 ## Документация
 
 - [`docs/business.md`](./docs/business.md): зачем сайт и для кого.

@@ -51,8 +51,9 @@ flowchart LR
 ```
 site/
 ├── assets/app-icon.png        исходник иконки приложения
-├── public/                    статика: robots, manifest, _headers
+├── public/                    статика: robots, manifest, CNAME, _headers
 ├── scripts/assets.mjs         иконки, og.png, копия промпта
+├── .github/workflows/         деплой на GitHub Pages
 ├── src/
 │   ├── audit-prompt.md        канон промпта для ИИ-агента
 │   ├── config.ts              домен, почта, ссылки, кнопки загрузки
@@ -93,8 +94,8 @@ flowchart TD
 Визуальный референс: Hims App (светлая редакционная система), адаптированный
 под Unibank. Правила skill `landing-page-design` применяются там, где не
 конфликтуют с референсом: семантика, состояния, доступность, движение. Брендбук
-приложения (`app/docs/design/brand.md`) задаёт имя, знак и запрет мимикрии под
-банки, но не цвет сайта: приложение тёмное, сайт сознательно светлый.
+приложения задаёт имя, знак и запрет мимикрии под банки, но не цвет сайта:
+приложение тёмное, сайт сознательно светлый.
 
 Значения живут только в `src/styles/global.css`.
 
@@ -140,7 +141,7 @@ flowchart TD
 - Статусы банков и их состав проверены по `catalog/index.json` на 2026-11-25:
   10 банков, все `beta`.
 - Ссылки ведут на публичную документацию каталога (`ru-banks/catalog`), а не на
-  закрытый репозиторий приложения.
+  внутренние репозитории проекта.
 - Кнопки загрузки не выдумывают ссылки: при `url: null` рендерится выключенная
   кнопка и почта для запроса.
 - Отзывов, логотипов клиентов и метрик «N пользователей» нет: их нечем
@@ -165,16 +166,37 @@ CSP не задаётся: Astro вставляет инлайновый скр�
 
 ## 7. Деплой
 
-Рекомендуемый вариант: Cloudflare Pages.
+Сайт публикуется из GitHub Pages:
 
-- build command: `pnpm build`;
-- output directory: `dist`;
-- Node 24, pnpm 12;
-- домен `unibank.dev`, автоматический TLS;
-- `_headers` подхватывается Cloudflare Pages.
+- репозиторий: `ru-banks/unibank.dev`, публичный;
+- workflow: `.github/workflows/deploy.yml`, ветка `main`;
+- сборка: Node 24, pnpm 12, `pnpm build`, артефакт `dist`;
+- домен: `unibank.dev`, файл `public/CNAME`;
+- HTTPS выдаёт GitHub Pages.
 
-Альтернативы: Netlify (тот же `_headers`), Vercel (`vercel.json` уже содержит
-заголовки и `cleanUrls`), любой nginx со статикой.
+DNS у регистратора:
+
+```
+A     @    185.199.108.153
+A     @    185.199.109.153
+A     @    185.199.110.153
+A     @    185.199.111.153
+AAAA  @    2606:50c0:8000::153
+AAAA  @    2606:50c0:8001::153
+AAAA  @    2606:50c0:8002::153
+AAAA  @    2606:50c0:8003::153
+CNAME www  ru-banks.github.io
+```
+
+Парковочные записи домена нужно удалить. GitHub Pages проверяет DNS после
+сохранения custom domain.
+
+GitHub Pages не умеет отдавать произвольные заголовки ответа, поэтому
+`public/_headers` и `vercel.json` для него не действуют. Они остаются на случай
+переезда на Cloudflare Pages, Netlify или Vercel. Для HSTS и CSP нужен прокси
+перед Pages.
+
+Альтернативы: Cloudflare Pages, Netlify, Vercel, любой nginx со статикой.
 
 Артефакты сборки не коммитятся. Производные ассеты (`public/brand`, `og.png`,
 иконки, `apk-audit-prompt.md`) создаются на каждом билде из `assets/` и
