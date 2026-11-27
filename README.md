@@ -60,7 +60,9 @@ pnpm check    # astro check
 Сайт публикуется на GitHub Pages из ветки `gh-pages` репозитория
 `ru-banks/unibank.dev`. Содержимое ветки это результат `pnpm build`.
 Домен `unibank.dev` задан в `public/CNAME`, DNS и ограничения Pages описаны в
-[`docs/architecture.md`](./docs/architecture.md).
+[`docs/architecture.md`](./docs/architecture.md). Публичная история ветки
+показывает аккаунт, который сделал пуш, поэтому обновления публикует нейтральная
+учётная запись проекта, а не личный аккаунт.
 
 ## Документация
 
