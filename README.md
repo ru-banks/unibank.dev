@@ -57,8 +57,8 @@ pnpm check    # astro check
 
 ## Публикация
 
-Сайт собирается и публикуется на GitHub Pages из `ru-banks/unibank.dev`.
-Workflow `.github/workflows/deploy.yml` запускается на каждый пуш в `main`.
+Сайт публикуется на GitHub Pages из ветки `gh-pages` репозитория
+`ru-banks/unibank.dev`. Содержимое ветки это результат `pnpm build`.
 Домен `unibank.dev` задан в `public/CNAME`, DNS и ограничения Pages описаны в
 [`docs/architecture.md`](./docs/architecture.md).
 

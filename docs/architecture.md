@@ -53,7 +53,7 @@ site/
 ├── assets/app-icon.png        исходник иконки приложения
 ├── public/                    статика: robots, manifest, CNAME, _headers
 ├── scripts/assets.mjs         иконки, og.png, копия промпта
-├── .github/workflows/         деплой на GitHub Pages
+├── .github/workflows/         служебные workflow, если нужны
 ├── src/
 │   ├── audit-prompt.md        канон промпта для ИИ-агента
 │   ├── config.ts              домен, почта, ссылки, кнопки загрузки
@@ -169,8 +169,8 @@ CSP не задаётся: Astro вставляет инлайновый скр�
 Сайт публикуется из GitHub Pages:
 
 - репозиторий: `ru-banks/unibank.dev`, публичный;
-- workflow: `.github/workflows/deploy.yml`, ветка `main`;
-- сборка: Node 24, pnpm 12, `pnpm build`, артефакт `dist`;
+- публикация: ветка `gh-pages`, в неё кладётся содержимое `dist`;
+- сборка: Node 24, pnpm 12, `pnpm build`;
 - домен: `unibank.dev`, файл `public/CNAME`;
 - HTTPS выдаёт GitHub Pages.
 

@@ -45,8 +45,8 @@
 ## Интеграции
 
 - Публичный каталог банков `ru-banks/catalog`: только исходящие ссылки.
-- Хостинг статики: GitHub Pages в репозитории `ru-banks/unibank.dev`. Домен и
-  DNS описаны в `docs/architecture.md`.
+- Хостинг статики: GitHub Pages в репозитории `ru-banks/unibank.dev`, ветка
+  `gh-pages`. Домен и DNS описаны в `docs/architecture.md`.
 - Почта `hello@unibank.dev`: `mailto:`, без серверной формы.
 
 ## Ограничения
