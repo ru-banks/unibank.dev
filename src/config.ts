@@ -4,8 +4,9 @@ export const SITE = {
   tagline: 'Все банки в одном приложении',
   description:
     'Unibank показывает счета, карты и операции из разных банков в одном приложении. Сессии и данные остаются на вашем устройстве.',
-  // Замените на ящик, который действительно читаете.
-  email: 'hello@unibank.dev',
+  // Единственный ящик, который читает владелец проекта. Он же указан
+  // в политике конфиденциальности и в карточках магазинов приложений.
+  email: 'kz.unibank@gmail.com',
   links: {
     catalog: 'https://github.com/ru-banks/catalog',
     catalogIssues: 'https://github.com/ru-banks/catalog/issues/new',
