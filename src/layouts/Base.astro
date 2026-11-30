@@ -121,7 +121,6 @@ const finalSchema = graph.length > 0 ? { '@context': 'https://schema.org', '@gra
           lastFocus = document.activeElement as HTMLElement | null;
           menu.dataset.open = 'true';
           menu.removeAttribute('inert');
-          menu.setAttribute('aria-hidden', 'false');
           toggle.setAttribute('aria-expanded', 'true');
           toggle.setAttribute('aria-label', 'Закрыть меню');
           document.body.classList.add('menu-open');
@@ -132,7 +131,6 @@ const finalSchema = graph.length > 0 ? { '@context': 'https://schema.org', '@gra
           isOpen = false;
           menu.dataset.open = 'false';
           menu.setAttribute('inert', '');
-          menu.setAttribute('aria-hidden', 'true');
           toggle.setAttribute('aria-expanded', 'false');
           toggle.setAttribute('aria-label', 'Открыть меню');
           document.body.classList.remove('menu-open');
