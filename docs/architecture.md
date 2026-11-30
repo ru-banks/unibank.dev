@@ -152,7 +152,6 @@ flowchart TD
 - `trailingSlash: 'always'`; canonical, sitemap и внутренние ссылки заканчиваются
   слэшем, чтобы не было цепочек редиректов.
 - `/apk-audit-prompt.md` закрыт в `robots.txt` и не считается HTML-страницей.
-  Ссылки на него помечены `rel="nofollow"`.
 - JSON-LD содержит Organization, WebSite и SoftwareApplication с `@id`.
   Для всех страниц кроме главной Base добавляет BreadcrumbList.
 - `public/llms.txt` перечисляет страницы сайта для AI-агентов.
