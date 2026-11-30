@@ -147,6 +147,18 @@ flowchart TD
 - Отзывов, логотипов клиентов и метрик «N пользователей» нет: их нечем
   подтвердить.
 
+### SEO и индексация
+
+- `trailingSlash: 'always'`; canonical, sitemap и внутренние ссылки заканчиваются
+  слэшем, чтобы не было цепочек редиректов.
+- `/apk-audit-prompt.md` закрыт в `robots.txt` и не считается HTML-страницей.
+  Ссылки на него помечены `rel="nofollow"`.
+- JSON-LD содержит Organization, WebSite и SoftwareApplication с `@id`.
+  Для всех страниц кроме главной Base добавляет BreadcrumbList.
+- `public/llms.txt` перечисляет страницы сайта для AI-агентов.
+- Security headers на GitHub Pages задать нельзя. `referrer` добавлен через
+  meta, остальные заголовки появятся только на Cloudflare Pages или прокси.
+
 ## 6. Безопасность статики
 
 `public/_headers` задаёт:

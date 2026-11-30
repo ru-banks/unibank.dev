@@ -180,3 +180,16 @@ Geist заменён на Manrope.**
 - Последствия: домен требует DNS-записей GitHub Pages у регистратора.
   GitHub Pages не отдаёт произвольные заголовки, поэтому `_headers` и
   `vercel.json` остаются запасными конфигами для других хостингов.
+
+## 2026-11-30: технические SEO-исправления
+
+- Контекст: аудит seomator показал цепочки редиректов, canonical без слэша,
+  индексацию Markdown-файла и отсутствие breadcrumb-разметки.
+- Решение: включить `trailingSlash: 'always'`, привести canonical, sitemap и
+  внутренние ссылки к слэшу, закрыть `/apk-audit-prompt.md` в `robots.txt`,
+  добавить `@id` и BreadcrumbList, поставить 64 px WebP-иконку, `header` и
+  `inert` для меню, `llms.txt`.
+- Альтернативы: оставить GitHub Pages без изменений и принять редиректы;
+  перейти на Cloudflare Pages ради security headers.
+- Последствия: внутренние ссылки больше не дают 301. Security headers, Brotli,
+  HTTP/3 и политика кэша остаются ограничением GitHub Pages.

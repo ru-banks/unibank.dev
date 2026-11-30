@@ -40,12 +40,15 @@ const steps = [
   },
 ];
 
+const description =
+  'Пошаговая инструкция: разберите протокол банка, соберите спецификацию schema 1 и добавьте банк в публичный каталог Unibank.';
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
+  '@id': `${SITE.url}/add-bank/#howto`,
   name: 'Как добавить банк в Unibank',
-  description:
-    'Разбор протокола банка, спецификация schema 1 и публикация в каталоге Unibank.',
+  description,
   step: steps.map((step, index) => ({
     '@type': 'HowToStep',
     position: index + 1,
@@ -56,9 +59,9 @@ const schema = {
 ---
 
 <Base
-  title="Как добавить банк"
-  description="Как разобрать протокол банка, собрать спецификацию schema 1 и прислать её в каталог Unibank."
-  current="/add-bank"
+  title="Как добавить свой банк"
+  description={description}
+  current="/add-bank/"
   schema={schema}
 >
   <section class="page-hero">

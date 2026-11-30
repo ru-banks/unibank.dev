@@ -5,8 +5,18 @@ import devEdit from 'astro-dev-edit';
 export default defineConfig({
   site: 'https://unibank.dev',
   output: 'static',
-  trailingSlash: 'never',
-  integrations: [sitemap(), devEdit()],
+  trailingSlash: 'always',
+  integrations: [
+    sitemap({
+      serialize(item) {
+        return {
+          ...item,
+          url: item.url.endsWith('/') ? item.url : `${item.url}/`,
+        };
+      },
+    }),
+    devEdit(),
+  ],
   build: {
     inlineStylesheets: 'auto',
   },

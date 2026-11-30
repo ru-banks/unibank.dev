@@ -26,8 +26,28 @@ const {
 } = Astro.props;
 
 const pageTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${title} · ${SITE.name}`;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const rawPath = Astro.url.pathname;
+const pathname = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonical = new URL(pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
+
+const graph: Record<string, unknown>[] = [];
+if (schema) {
+  const schemaGraph = schema['@graph'];
+  if (Array.isArray(schemaGraph)) graph.push(...(schemaGraph as Record<string, unknown>[]));
+  else graph.push(schema);
+}
+if (pathname !== '/') {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: new URL('/', SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: title, item: canonical },
+    ],
+  });
+}
+const finalSchema = graph.length > 0 ? { '@context': 'https://schema.org', '@graph': graph } : null;
 ---
 
 <!doctype html>
@@ -40,7 +60,9 @@ const ogImage = new URL(image, SITE.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={canonical} />
+    <link rel="llms" href="/llms.txt" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
@@ -67,8 +89,8 @@ const ogImage = new URL(image, SITE.url).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {finalSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(finalSchema)} />
     )}
   </head>
   <body>
@@ -98,6 +120,7 @@ const ogImage = new URL(image, SITE.url).href;
           isOpen = true;
           lastFocus = document.activeElement as HTMLElement | null;
           menu.dataset.open = 'true';
+          menu.removeAttribute('inert');
           menu.setAttribute('aria-hidden', 'false');
           toggle.setAttribute('aria-expanded', 'true');
           toggle.setAttribute('aria-label', 'Закрыть меню');
@@ -108,6 +131,7 @@ const ogImage = new URL(image, SITE.url).href;
         const closeMenu = (restoreFocus = true) => {
           isOpen = false;
           menu.dataset.open = 'false';
+          menu.setAttribute('inert', '');
           menu.setAttribute('aria-hidden', 'true');
           toggle.setAttribute('aria-expanded', 'false');
           toggle.setAttribute('aria-label', 'Открыть меню');

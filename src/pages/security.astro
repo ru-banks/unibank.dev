@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import auditPrompt from '../audit-prompt.md?raw';
+import { SITE } from '../config';
 
 const securityFaq = [
   {
@@ -27,6 +28,7 @@ const schema = {
   '@graph': [
     {
       '@type': 'HowTo',
+      '@id': `${SITE.url}/security/#howto`,
       name: 'Как проверить приложение для Android с помощью ИИ',
       description:
         'Пошаговая методика проверки APK: хэш, манифест, сетевые адреса, хранилище секретов, обновления и вердикт.',
@@ -71,6 +73,7 @@ const schema = {
     },
     {
       '@type': 'FAQPage',
+      '@id': `${SITE.url}/security/#faq`,
       mainEntity: securityFaq.map((item) => ({
         '@type': 'Question',
         name: item.q,
@@ -84,7 +87,7 @@ const schema = {
 <Base
   title="Как проверить приложение с помощью ИИ"
   description="Методика проверки APK: от хэша и манифеста до сетевых адресов, хранилища секретов и вердикта. Готовый промпт для агента с ИИ."
-  current="/security"
+  current="/security/"
   schema={schema}
 >
   <section class="page-hero">
@@ -99,7 +102,7 @@ const schema = {
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/apk-audit-prompt.md" download>
+        <a class="btn btn-primary" href="/apk-audit-prompt.md" download rel="nofollow">
           Скачать промпт
           <Icon name="download-simple" size={20} />
         </a>
@@ -160,7 +163,7 @@ const schema = {
   <section class="section">
     <div class="container" style="max-width: 900px">
       <div class="section-head reveal">
-        <h2 class="heading-2">Методика</h2>
+        <h2 class="heading-2">Как проходит проверка</h2>
         <p class="body-3 text-muted">
           Команды рассчитаны на macOS и Linux;
           на Windows замените <code class="inline-code">shasum</code> на
@@ -297,7 +300,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
         <div class="prompt-head">
           <span class="caption-2 text-faint mono">apk-audit-prompt.md</span>
           <div style="display: flex; gap: var(--u-2); flex-wrap: wrap">
-            <a class="copy-btn" href="/apk-audit-prompt.md" download>
+            <a class="copy-btn" href="/apk-audit-prompt.md" download rel="nofollow">
               <Icon name="download-simple" size={16} />
               Скачать
             </a>
@@ -503,7 +506,7 @@ jadx -d audit/jadx unibank.apk</code></pre>
       Скачайте промпт, откройте агента в пустой папке и получите отчёт с доказательствами.
     </p>
     <div class="hero-actions" style="justify-content: center">
-      <a class="btn btn-primary" href="/apk-audit-prompt.md" download>
+      <a class="btn btn-primary" href="/apk-audit-prompt.md" download rel="nofollow">
         Скачать промпт
         <Icon name="download-simple" size={20} />
       </a>

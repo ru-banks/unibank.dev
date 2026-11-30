@@ -19,23 +19,41 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebSite',
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
       name: SITE.name,
-      url: SITE.url,
+      url: `${SITE.url}/`,
+      logo: `${SITE.url}/brand/app-icon-512.png`,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      name: SITE.name,
+      url: `${SITE.url}/`,
       inLanguage: 'ru',
       description: SITE.description,
+      publisher: { '@id': `${SITE.url}/#organization` },
     },
     {
       '@type': 'SoftwareApplication',
+      '@id': `${SITE.url}/#app`,
       name: SITE.name,
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Android, iOS',
       isAccessibleForFree: true,
       description: SITE.description,
-      url: SITE.url,
+      url: `${SITE.url}/`,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      publisher: { '@id': `${SITE.url}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'RUB',
+      },
     },
     {
       '@type': 'FAQPage',
+      '@id': `${SITE.url}/#faq`,
       mainEntity: FAQ.map((item) => ({
         '@type': 'Question',
         name: item.q,
@@ -68,7 +86,7 @@ const schema = {
             Скачать приложение
             <Icon name="download-simple" size={20} />
           </a>
-          <a class="link body-2" href="/security">
+          <a class="link body-2" href="/security/">
             Как проверить безопасность
             <Icon name="arrow-right" size={16} />
           </a>
@@ -178,7 +196,7 @@ const schema = {
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <h2 class="heading-2">Три шага</h2>
+        <h2 class="heading-2">Как начать</h2>
         <p class="body-3 text-muted">
           для старта
         </p>
@@ -276,7 +294,7 @@ const schema = {
           Состав каталога обновляется без переустановки приложения.
         </p>
         <p class="body-6 text-muted" style="margin-top: var(--u-4)">
-          Нет нужного банка? <a class="link" href="/add-bank">Как добавить банк</a>
+          Нет нужного банка? <a class="link" href="/add-bank/">Как добавить банк</a>
         </p>
       </div>
     </div>
@@ -330,7 +348,7 @@ const schema = {
             Ваши счета, карты, операции и токены уходят только на серверы банков, которые вы подключили. Ни в аналитику, ни на серверы проекта они не передаются.
           </p>
         </div>
-        <a class="btn btn-secondary" href="/security">
+        <a class="btn btn-secondary" href="/security/">
           Как это проверить
           <Icon name="arrow-right" size={20} />
         </a>
@@ -342,7 +360,7 @@ const schema = {
   <section class="section" id="faq">
     <div class="container">
       <div class="section-head reveal">
-        <h2 class="heading-2">Вопросы</h2>
+        <h2 class="heading-2">Частые вопросы</h2>
         <p class="body-3 text-muted">
           Коротко о том, что чаще всего спрашивают перед установкой.
         </p>
@@ -364,7 +382,7 @@ const schema = {
 
   <!-- ================= Final CTA ================= -->
   <section class="cta container reveal">
-    <h2 class="heading-1">Все банки<br />в одном приложении</h2>
+    <h2 class="heading-1">Попробуйте Unibank</h2>
     <p class="body-3">
       Все счета на одном экране. Данные остаются на устройстве.
     </p>
@@ -373,7 +391,7 @@ const schema = {
         Скачать приложение
         <Icon name="download-simple" size={20} />
       </a>
-      <a class="link body-2" href="/security">
+      <a class="link body-2" href="/security/">
         Как проверить безопасность
         <Icon name="arrow-right" size={16} />
       </a>

@@ -556,6 +556,9 @@ textarea {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.67;
@@ -1328,6 +1331,9 @@ body.menu-open {
 }
 
 .footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink);
   font-size: 16px;
   line-height: 1.43;

@@ -22,6 +22,11 @@ for (const [size, target] of sizes) {
   await sharp(source).resize(size, size, { fit: 'cover' }).png({ compressionLevel: 9 }).toFile(target);
 }
 
+await sharp(source)
+  .resize(64, 64, { fit: 'cover' })
+  .webp({ quality: 90 })
+  .toFile(path.join(brandDir, 'app-icon-64.webp'));
+
 const icon = await sharp(source).resize(120, 120, { fit: 'cover' }).png().toBuffer();
 
 const text = `
