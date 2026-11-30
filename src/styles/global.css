@@ -794,82 +794,11 @@ body.menu-open {
   box-shadow: var(--shadow-phone);
 }
 
-.phone-screen {
-  display: flex;
-  flex-direction: column;
-  gap: var(--u-5);
-  padding: var(--u-5);
-  border-radius: var(--r-card);
-  background: var(--canvas);
-}
-
-.phone-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--stone);
-  font-size: 12px;
-  line-height: 1.67;
-  font-weight: 400;
-  letter-spacing: -0.012em;
-}
-
-.phone-balance {
-  display: flex;
-  flex-direction: column;
-  gap: var(--u-1);
-  padding: var(--u-5);
-  border-radius: var(--r-card);
-  background: linear-gradient(135deg, #ece8ff 0%, #f7f5ff 100%);
-}
-
-.phone-amount {
-  font-size: 32px;
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -0.017em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.phone-cashback {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--u-4);
-  padding: var(--u-5);
-  border-radius: var(--r-card);
-  background: linear-gradient(135deg, #dcf8ec 0%, #f3fdf8 100%);
-}
-
-.phone-cashback .amount {
-  font-size: 20px;
-  line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.phone-banks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--u-2);
-}
-
-.bank-tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.phone-shot {
+  display: block;
   width: 100%;
-  aspect-ratio: 1;
-  border: 1px solid var(--linen);
+  height: auto;
   border-radius: var(--r-card);
-  background: var(--canvas);
-  color: var(--ink);
-  font-size: 18px;
-  line-height: 1.33;
-  font-weight: 500;
 }
 
 .pill-row {
@@ -878,105 +807,7 @@ body.menu-open {
   gap: var(--u-2);
 }
 
-.phone-feed {
-  display: flex;
-  flex-direction: column;
-}
 
-.feed-label {
-  color: var(--stone);
-  font-size: 12px;
-  line-height: 1.67;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  padding-bottom: var(--u-2);
-}
-
-.feed-row {
-  display: flex;
-  align-items: center;
-  gap: var(--u-3);
-  padding-block: var(--u-3);
-}
-
-.feed-row + .feed-row {
-  border-top: 1px solid var(--vellum);
-}
-
-.feed-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--vellum);
-  color: var(--ink);
-  flex: none;
-}
-
-.feed-icon .icon {
-  width: 16px;
-  height: 16px;
-}
-
-.feed-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.feed-name {
-  display: block;
-  font-size: 14px;
-  line-height: 1.43;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.feed-meta {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.67;
-  font-weight: 400;
-  letter-spacing: -0.012em;
-}
-
-.feed-amount {
-  font-size: 14px;
-  line-height: 1.43;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.feed-amount.is-in {
-  color: var(--ink);
-}
-
-.phone-tabs {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--u-2);
-  padding-top: var(--u-4);
-  border-top: 1px solid var(--vellum);
-}
-
-.phone-tabs span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--linen);
-}
-
-.phone-tabs span:first-child {
-  background: var(--ink);
-}
 
 /* -------------------------------------------------------------------------
    Tagline reveal

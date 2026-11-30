@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config';
 import { BANKS, FAQ } from '../content';
+import appScreen from '../assets/app-screen.png';
 
 const tagline = 'Контролируйте свои финансы в одном приложении.';
 const taglineWords = tagline.split(' ');
@@ -73,97 +75,23 @@ const schema = {
         </div>
 
         <ul class="hero-proof">
-          <li>Данные остаются на устройстве</li>
-          <li class="sep" aria-hidden="true">·</li>
-          <li>Секреты в Keychain и Keystore</li>
+          <li>Данные остаются на вашем устройстве</li>
         </ul>
       </div>
 
       <div class="phone-stage">
-        <div
-          class="phone"
-          role="img"
-          aria-label="Экран приложения: общий баланс 1 284 730 рублей и лента операций из четырёх банков"
-        >
-          <div class="phone-screen">
-            <div class="phone-status">
-              <span>9:41</span>
-              <span>Unibank</span>
-            </div>
-
-            <div class="phone-balance">
-              <span class="caption-2 text-muted">Общий баланс</span>
-              <span class="phone-amount">1 284 730 ₽</span>
-              <span class="caption-5 text-faint">4 банка · обновлено в 9:38</span>
-            </div>
-
-            <div class="phone-cashback">
-              <div>
-                <span class="caption-2 text-muted">Кэшбэк в этом месяце</span>
-                <span class="amount" style="display: block">1 240 ₽</span>
-              </div>
-              <Icon name="sparkle" size={24} />
-            </div>
-
-            <div class="phone-banks" aria-hidden="true">
-              <div class="bank-tile"><span>Т</span></div>
-              <div class="bank-tile"><span>С</span></div>
-              <div class="bank-tile"><span>А</span></div>
-              <div class="bank-tile"><span>В</span></div>
-            </div>
-
-            <div class="phone-feed">
-              <span class="feed-label">Сегодня</span>
-
-              <div class="feed-row">
-                <span class="feed-icon" aria-hidden="true">
-                  <Icon name="cards" size={18} />
-                </span>
-                <span class="feed-text">
-                  <span class="feed-name">Пятёрочка</span>
-                  <span class="feed-meta">Покупка · Т-Банк</span>
-                </span>
-                <span class="feed-amount">− 1 240 ₽</span>
-              </div>
-
-              <div class="feed-row">
-                <span class="feed-icon" aria-hidden="true">
-                  <Icon name="bank" size={18} />
-                </span>
-                <span class="feed-text">
-                  <span class="feed-name">Зарплата</span>
-                  <span class="feed-meta">Поступление · СберБанк</span>
-                </span>
-                <span class="feed-amount is-in">+ 45 000 ₽</span>
-              </div>
-
-              <div class="feed-row">
-                <span class="feed-icon" aria-hidden="true">
-                  <Icon name="arrows-left-right" size={18} />
-                </span>
-                <span class="feed-text">
-                  <span class="feed-name">Перевод себе</span>
-                  <span class="feed-meta">ВТБ → Т-Банк · не расход</span>
-                </span>
-                <span class="feed-amount">25 000 ₽</span>
-              </div>
-
-              <div class="feed-row">
-                <span class="feed-icon" aria-hidden="true">
-                  <Icon name="wallet" size={18} />
-                </span>
-                <span class="feed-text">
-                  <span class="feed-name">Яндекс Go</span>
-                  <span class="feed-meta">Поездка · Альфа-Банк</span>
-                </span>
-                <span class="feed-amount">− 389 ₽</span>
-              </div>
-            </div>
-
-            <div class="phone-tabs" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
+        <div class="phone">
+          <Image
+            class="phone-shot"
+            src={appScreen}
+            alt="Экран приложения Unibank: общий баланс, счета и карты из нескольких банков"
+            widths={[320, 640, 839]}
+            sizes="(max-width: 560px) 90vw, 320px"
+            format="webp"
+            quality={92}
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
       </div>
     </div>
@@ -197,47 +125,7 @@ const schema = {
         </p>
       </div>
 
-      <div class="problem-grid">
-        <div class="card card-45 pain-card reveal">
-          <h3 class="heading-4">Что не так</h3>
-          <ul class="pain-list">
-            <li class="pain-item">
-              <Icon name="x" size={18} />
-              <span class="body-3">Балансы приходится складывать в голове или в таблице.</span>
-            </li>
-            <li class="pain-item">
-              <Icon name="x" size={18} />
-              <span class="body-3">Перевод между своими счетами выглядит как расход в двух банках.</span>
-            </li>
-            <li class="pain-item">
-              <Icon name="x" size={18} />
-              <span class="body-3">Кэшбэк и категории живут в разных приложениях и в разных форматах.</span>
-            </li>
-          </ul>
-        </div>
 
-        <div class="result-panel reveal" style="--reveal-delay:1">
-          <div class="result-row">
-            <div>
-              <p class="caption-2 text-muted">Общий баланс</p>
-              <p class="result-amount">1 284 730 ₽</p>
-            </div>
-            <span class="pill pill-accent">4 банка</span>
-          </div>
-          <div class="hairline" style="margin-block: var(--u-3)"></div>
-          <div class="result-row">
-            <span class="body-6 text-muted">Свои переводы</span>
-            <span class="pill">не в расходах</span>
-          </div>
-          <div class="result-row">
-            <span class="body-6 text-muted">Валюты</span>
-            <span class="pill">каждая в своей</span>
-          </div>
-          <div class="result-row">
-            <span class="body-6 text-muted">Данные</span>
-            <span class="pill">на устройстве</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -248,7 +136,7 @@ const schema = {
       <div class="section-head reveal">
         <h2 class="heading-2">Что вы получаете</h2>
         <p class="body-3 text-muted">
-          Общий слой поверх банков, которые у вас уже есть.
+          Все банки в одном приложении
         </p>
       </div>
 
@@ -295,7 +183,7 @@ const schema = {
       <div class="section-head reveal">
         <h2 class="heading-2">Три шага</h2>
         <p class="body-3 text-muted">
-          Для старта.
+          для старта
         </p>
       </div>
 
@@ -333,7 +221,7 @@ const schema = {
       <div class="section-head reveal">
         <h2 class="heading-2">Как это устроено</h2>
         <p class="body-3 text-muted">
-          И почему это надёжно.
+          и почему это надёжно
         </p>
       </div>
 
@@ -376,7 +264,7 @@ const schema = {
 
       <div class="stack-200 reveal">
         <div class="result-row">
-          <h3 class="heading-5">10 банков в каталоге</h3>
+          <h3 class="heading-5">10+ банков в каталоге</h3>
           <a class="link body-6" href={SITE.links.catalogIndex} rel="noopener">
             Статусы в каталоге
             <Icon name="arrow-right" size={16} />
@@ -432,18 +320,6 @@ const schema = {
         ))}
       </div>
 
-      <div class="note note-accent reveal" style="margin-top: var(--u-6)">
-        <Icon name="info" size={20} />
-        <p class="body-6">
-          Публичная ссылка на сборку появится здесь. Пока её нет, сборку можно
-          запросить письмом на <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-          Бесплатно и без регистрации.
-        </p>
-      </div>
-
-      <p class="body-6 text-faint reveal" style="margin-top: var(--u-4)">
-        Beta-версия: приложение и поддержка банков ещё в разработке. После изменения на стороне банка он может временно перестать открываться.
-      </p>
     </div>
   </section>
 
@@ -493,8 +369,7 @@ const schema = {
   <section class="cta container reveal">
     <h2 class="heading-1">Все банки<br />в одном приложении</h2>
     <p class="body-3">
-      Все счета на одном экране. Данные остаются на устройстве, а приложение
-      можно проверить самостоятельно.
+      Все счета на одном экране. Данные остаются на устройстве.
     </p>
     <div class="hero-actions" style="justify-content: center">
       <a class="btn btn-primary" href="#download">
