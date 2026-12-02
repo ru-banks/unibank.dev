@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="ru"> <head><meta charset="utf-8"><script>
+      document.documentElement.classList.add('js');
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как проверить приложение с помощью ИИ · Unibank</title><meta name="description" content="Методика проверки APK: от хэша и манифеста до сетевых адресов, хранилища секретов и вердикта. Готовый промпт для агента с ИИ."><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="canonical" href="https://unibank.dev/security/"><link rel="llms" href="/llms.txt"><meta property="og:type" content="website"><meta property="og:site_name" content="Unibank"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Как проверить приложение с помощью ИИ · Unibank"><meta property="og:description" content="Методика проверки APK: от хэша и манифеста до сетевых адресов, хранилища секретов и вердикта. Готовый промпт для агента с ИИ."><meta property="og:url" content="https://unibank.dev/security/"><meta property="og:image" content="https://unibank.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Unibank: все банки в одном приложении"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Как проверить приложение с помощью ИИ · Unibank"><meta name="twitter:description" content="Методика проверки APK: от хэша и манифеста до сетевых адресов, хранилища секретов и вердикта. Готовый промпт для агента с ИИ."><meta name="twitter:image" content="https://unibank.dev/og.png"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","@id":"https://unibank.dev/security/#howto","name":"Как проверить приложение для Android с помощью ИИ","description":"Пошаговая методика проверки APK: хэш, манифест, сетевые адреса, хранилище секретов, обновления и вердикт.","totalTime":"PT45M","tool":[{"@type":"HowToTool","name":"apktool"},{"@type":"HowToTool","name":"jadx"},{"@type":"HowToTool","name":"агент с доступом к терминалу"}],"step":[{"@type":"HowToStep","name":"Зафиксируйте хэш APK","text":"Посчитайте SHA-256 и сравните с опубликованным значением."},{"@type":"HowToStep","name":"Распакуйте и разберите манифест","text":"Посмотрите разрешения, exported компоненты, allowBackup и cleartext."},{"@type":"HowToStep","name":"Соберите все сетевые адреса","text":"Классифицируйте домены: банки, каталог, обновления, аналитика, неизвестные."},{"@type":"HowToStep","name":"Проверьте хранение секретов","text":"Убедитесь, что токены не лежат в открытом виде и не попадают в логи."},{"@type":"HowToStep","name":"Проверьте обновления","text":"Выясните, исполняет ли приложение код из сети и проверяется ли подпись."},{"@type":"HowToStep","name":"Соберите вердикт","text":"Отделите факты от предположений и перечислите остаточные риски."}]},{"@type":"FAQPage","@id":"https://unibank.dev/security/#faq","mainEntity":[{"@type":"Question","name":"Можно ли проверить приложение без живого аккаунта?","acceptedAnswer":{"@type":"Answer","text":"Да. Статический разбор показывает разрешения, сетевые адреса, сторонние SDK, способ хранения секретов и механизм обновлений. Динамическая проверка с реальным входом добавляет уверенности, но требует своего аккаунта и отдельного устройства."}},{"@type":"Question","name":"Заменит ли такая проверка антивирус?","acceptedAnswer":{"@type":"Answer","text":"Нет. Антивирус ищет известные сигнатуры, а этот разбор отвечает на вопрос «куда уходят данные и что приложение делает с секретами». Это разные проверки, и лучше делать обе."}},{"@type":"Question","name":"Что делать, если агент с ИИ ошибся?","acceptedAnswer":{"@type":"Answer","text":"Проверять вывод по артефактам: строка в dex, домен в манифесте, файл конфигурации. Если доказательства нет, вывод помечается как предположение. Спорные места лучше показать второму человеку или второму агенту с другим промптом."}},{"@type":"Question","name":"Нужно ли для этого публиковать исходный код?","acceptedAnswer":{"@type":"Answer","text":"Нет. APK содержит манифест, ресурсы, байткод и нативные библиотеки. Этого достаточно, чтобы проверить сеть, хранилище и обновления. Исходный код упрощает разбор, но не заменяет проверку собранного артефакта."}}]},{"@type":"BreadcrumbList","@id":"https://unibank.dev/security/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://unibank.dev/"},{"@type":"ListItem","position":2,"name":"Как проверить приложение с помощью ИИ","item":"https://unibank.dev/security/"}]}]}</script><link rel="stylesheet" href="/_astro/add-bank.B_omc0lB.css"></head> <body> <a class="skip-link" href="#main">Перейти к содержимому</a> <header class="nav-wrap"> <nav class="nav" aria-label="Основная навигация"> <a class="brand" href="/" aria-label="Unibank, на главную"> <img src="/brand/app-icon-64.webp" width="30" height="30" alt=""> <span>Unibank</span> </a> <div class="nav-links"> <a class="nav-link" href="/#vozmozhnosti"> Возможности </a><a class="nav-link" href="/add-bank/"> Как добавить банк </a><a class="nav-link" href="/security/" aria-current="page"> Безопасность </a><a class="nav-link" href="/#faq"> Вопросы </a> </div> <a class="btn btn-primary btn-sm nav-cta" href="/#download">
+Скачать
+</a> <button class="nav-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle> <span class="burger-lines" aria-hidden="true"><span></span><span></span></span> </button> </nav> </header> <div class="menu" id="mobile-menu" data-menu data-open="false" inert role="dialog" aria-modal="true" aria-label="Меню"> <nav aria-label="Меню"> <a class="menu-link" href="/#vozmozhnosti" style="--i:0" data-menu-link> Возможности <svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"> <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path> </svg> </a><a class="menu-link" href="/add-bank/" style="--i:1" data-menu-link> Как добавить банк <svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"> <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path> </svg> </a><a class="menu-link" href="/security/" style="--i:2" data-menu-link> Безопасность <svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"> <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path> </svg> </a><a class="menu-link" href="/#faq" style="--i:3" data-menu-link> Вопросы <svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"> <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path> </svg> </a> </nav> <div class="menu-foot"> <a class="btn btn-primary" href="/#download" data-menu-link>Скачать приложение</a> <p class="caption-2 text-faint">Неофициальный клиент. Не связан с банками.</p> </div> </div> <main id="main">  <section class="page-hero"> <div class="container"> <p class="eyebrow caption-1"> <span class="eyebrow-dot" aria-hidden="true"></span>
+30-60 минут работы агента
+</p> <h1 class="heading-1">Как проверить приложение с помощью ИИ</h1> <p>
+Возьмите APK и отдайте его агенту с ИИ. Используйте готовый промпт или напишите свой.
+</p> <div class="hero-actions"> <a class="btn btn-primary" href="/apk-audit-prompt.md" download>
+Скачать промпт
+<svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M222,144v64a6,6,0,0,1-6,6H40a6,6,0,0,1-6-6V144a6,6,0,0,1,12,0v58H210V144a6,6,0,0,1,12,0Zm-98.24,4.24a6,6,0,0,0,8.48,0l40-40a6,6,0,0,0-8.48-8.48L134,129.51V32a6,6,0,0,0-12,0v97.51L92.24,99.76a6,6,0,0,0-8.48,8.48Z"></path> </svg> </a> <a class="link body-2" href="/#download">
+Скачать приложение
+<svg class="icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"></path> </svg> </a> </div> </div> </section> <div class="container"> <div class="note note-warning reveal"> <svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"></path> </svg> <p class="body-6">
+ИИ помогает с разбором. Если нужна дополнительная проверка, привлеките специалиста.
+</p> </div> </div>  <section class="section-tight"> <div class="container"> <div class="section-head reveal"> <h2 class="heading-3">Что понадобится</h2> </div> <div class="grid-3"> <article class="card reveal"> <span class="card-icon"><svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M176,18H80A22,22,0,0,0,58,40V216a22,22,0,0,0,22,22h96a22,22,0,0,0,22-22V40A22,22,0,0,0,176,18ZM70,62H186V194H70ZM80,30h96a10,10,0,0,1,10,10V50H70V40A10,10,0,0,1,80,30Zm96,196H80a10,10,0,0,1-10-10V206H186v10A10,10,0,0,1,176,226Z"></path> </svg></span> <h3 class="title-1">APK из официального источника</h3> <p class="body-6">
+Файл, который вы собираетесь установить. Берите его с официальной страницы загрузки. Не берите APK из Telegram или из других источников.
+</p> </article> <article class="card reveal" style="--reveal-delay:1"> <span class="card-icon"><svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M126,128a6,6,0,0,1-2.25,4.69l-40,32a6,6,0,0,1-7.5-9.38L110.4,128,76.25,100.69a6,6,0,1,1,7.5-9.38l40,32A6,6,0,0,1,126,128Zm50,26H136a6,6,0,0,0,0,12h40a6,6,0,0,0,0-12Zm54-98V200a14,14,0,0,1-14,14H40a14,14,0,0,1-14-14V56A14,14,0,0,1,40,42H216A14,14,0,0,1,230,56Zm-12,0a2,2,0,0,0-2-2H40a2,2,0,0,0-2,2V200a2,2,0,0,0,2,2H216a2,2,0,0,0,2-2Z"></path> </svg></span> <h3 class="title-1">Агент с терминалом</h3> <p class="body-6">
+Claude Code, Codex, OpenCode или другой агент, который умеет
+            запускать команды и читать файлы в отдельной папке.
+</p> </article> <article class="card reveal" style="--reveal-delay:2"> <span class="card-icon"><svg class="icon" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"></path> </svg></span> <h3 class="title-1">Отдельная папка</h3> <p class="body-6">
+Пустая папка без ваших ключей и документов. Дополнительную проверку позволит произвести отдельный эмулятор  или телефон на Android без личных аккаунтов.
+</p> </article> </div> </div> </section>  <section class="section"> <div class="container" style="max-width: 900px"> <div class="section-head reveal"> <h2 class="heading-2">Как проходит проверка</h2> <p class="body-3 text-muted">
+Команды рассчитаны на macOS и Linux;
+          на Windows замените <code class="inline-code">shasum</code> на
+<code class="inline-code">certutil</code>.
+</p> </div> <article class="step-card reveal"> <span class="step-num">0</span> <div> <h3 class="heading-5">Зафиксируйте артефакт</h3> <p class="body-3">
+Хэш связывает вердикт с конкретным файлом. Если завтра кто-то
+            пришлёт «ту же сборку», вы сможете проверить, что это она.
+</p> <pre class="cmd"><code>shasum -a 256 unibank.apk</code></pre> <p class="body-6 text-faint" style="margin-top: var(--u-3)">
+Сравните значение с опубликованным. Если не совпало, остановитесь.
+</p> </div> </article> <article class="step-card reveal"> <span class="step-num">1</span> <div> <h3 class="heading-5">Отдайте агенту папку, а не аккаунт</h3> <p class="body-3">
+Положите APK в пустую директорию и запустите агента там. В промпте
+            запретите вводить реальные номера, пароли и коды, публиковать
+            секреты и обходить защиту банка.
+</p> <p class="body-6 text-faint">
+Готовый промпт включает эти правила и формат отчёта.
+</p> </div> </article> <article class="step-card reveal"> <span class="step-num">2</span> <div> <h3 class="heading-5">Разберите манифест</h3> <p class="body-3">
+Агент распакует APK и выпишет разрешения, exported компоненты,
+<code class="inline-code">allowBackup</code>,
+<code class="inline-code">debuggable</code> и
+<code class="inline-code">cleartext</code>. Опасное разрешение само по
+            себе не делает приложение плохим: важен вопрос «зачем».
+</p> <pre class="cmd"><code>apktool d -f -o audit/apktool unibank.apk
+jadx -d audit/jadx unibank.apk</code></pre> </div> </article> <article class="step-card reveal"> <span class="step-num">3</span> <div> <h3 class="heading-5">Соберите все сетевые адреса</h3> <p class="body-3">
+Домены берутся из манифеста, ресурсов, dex, нативных библиотек и
+            бандла JavaScript. Каждый адрес классифицируется: банк, каталог, обновления,
+            аналитика, неизвестно.
+</p> <pre class="cmd"><code>grep -rhoE "https?://[a-zA-Z0-9._~:/?#@!$&'()*+,;=%-]+" \
+  audit/apktool audit/jadx audit/raw/assets | sort -u</code></pre> <p class="body-6 text-faint" style="margin-top: var(--u-3)">
+Неизвестный домен, который получает токен, телефон или историю
+            операций, даёт красный флаг.
+</p> </div> </article> <article class="step-card reveal"> <span class="step-num">4</span> <div> <h3 class="heading-5">Проверьте, где лежат секреты</h3> <p class="body-3">
+Токены должны быть в Keychain или Keystore, а не в открытом
+            AsyncStorage, SharedPreferences или SQLite. Пароли, PIN и коды из
+            СМС не должны сохраняться вообще.
+</p> <p class="body-6 text-faint">
+Агент ищет обращения к хранилищам, логи и настройку бэкапов.
+</p> </div> </article> <article class="step-card reveal"> <span class="step-num">5</span> <div> <h3 class="heading-5">Проверьте обновления</h3> <p class="body-3">
+Отдельный вопрос: исполняет ли приложение код, скачанный из сети, и
+            проверяется ли подпись. Данные, которые интерпретируются движком,
+            безопаснее произвольного JavaScript или DEX из интернета.
+</p> <p class="body-6 text-faint">
+Для Unibank проверьте, что спецификации банков остаются данными, а список хостов ограничен allowlist.
+</p> </div> </article> <article class="step-card reveal"> <span class="step-num">6</span> <div> <h3 class="heading-5">Соберите вердикт</h3> <p class="body-3">
+Хороший отчёт отделяет факты от предположений и честно перечисляет
+            непроверенное. «Не проверено» нормальный результат.
+</p> <div class="note note-accent" style="margin-top: var(--u-4)"> <svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M142,176a6,6,0,0,1-6,6,14,14,0,0,1-14-14V128a2,2,0,0,0-2-2,6,6,0,0,1,0-12,14,14,0,0,1,14,14v40a2,2,0,0,0,2,2A6,6,0,0,1,142,176ZM124,94a10,10,0,1,0-10-10A10,10,0,0,0,124,94Zm106,34A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"></path> </svg> <p class="body-6">
+Формат отчёта и критерии вердикта уже есть в промпте. Скачайте его
+              и передайте агенту вместе с путём к APK.
+</p> </div> </div> </article> </div> </section>  <section class="section-tight" id="prompt"> <div class="container" style="max-width: 900px"> <div class="section-head reveal"> <h2 class="heading-3">Готовый промпт</h2> <p class="body-3 text-muted">
+Скопируйте целиком или скачайте файлом. Заполните путь к APK, источник
+          и ожидаемый хэш перед запуском.
+</p> </div> <div class="prompt-box reveal"> <div class="prompt-head"> <span class="caption-2 text-faint mono">apk-audit-prompt.md</span> <div style="display: flex; gap: var(--u-2); flex-wrap: wrap"> <a class="copy-btn" href="/apk-audit-prompt.md" download> <svg class="icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M222,144v64a6,6,0,0,1-6,6H40a6,6,0,0,1-6-6V144a6,6,0,0,1,12,0v58H210V144a6,6,0,0,1,12,0Zm-98.24,4.24a6,6,0,0,0,8.48,0l40-40a6,6,0,0,0-8.48-8.48L134,129.51V32a6,6,0,0,0-12,0v97.51L92.24,99.76a6,6,0,0,0-8.48,8.48Z"></path> </svg>
+Скачать
+</a> <button class="copy-btn" type="button" data-copy="prompt-text" aria-label="Скопировать текст"> <span class="copy-state copy-default"> <svg class="icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M216,34H88a6,6,0,0,0-6,6V82H40a6,6,0,0,0-6,6V216a6,6,0,0,0,6,6H168a6,6,0,0,0,6-6V174h42a6,6,0,0,0,6-6V40A6,6,0,0,0,216,34ZM162,210H46V94H162Zm48-48H174V88a6,6,0,0,0-6-6H94V46H210Z"></path> </svg>
+Скопировать
+</span> <span class="copy-state copy-done"> <svg class="icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path> </svg>
+Скопировано
+</span> <span class="visually-hidden" aria-live="polite" data-copy-status></span> </button> </div> </div> <pre class="prompt-body" id="prompt-text" tabindex="0"># Аудит APK Unibank с помощью ИИ-агента
+
+Ты реверс-инженер и аудитор мобильной безопасности. Проверь Android-сборку
+Unibank и дай честный вердикт: куда приложение отправляет данные, как хранит
+секреты и что делает при обновлении. Работай только на чтение.
+
+## Входные данные
+
+- APK: `&lt;путь к файлу&gt;`
+- Источник: `&lt;ссылка или канал, откуда получена сборка&gt;`
+- Ожидаемый SHA-256: `&lt;если опубликован&gt;`
+- Версия приложения: `&lt;versionName / versionCode&gt;`
+- Что проверяем: `&lt;только статика / статика и динамика на своём устройстве&gt;`
+
+## Правила
+
+1. Не запускай APK на устройстве с личными аккаунтами и не вводи реальные
+   номера, пароли и коды.
+2. Не обходи защиту банка, не отключай certificate pinning на чужом трафике,
+   не публикуй токены и персональные данные.
+3. Отделяй факт от предположения. Каждый вывод помечай `[факт]`,
+   `[предположение]` или `[не проверено]`.
+4. Не делай вывод по одному признаку. Домен, строка или разрешение сами по себе
+   ничего не доказывают.
+5. Если инструмента нет, скажи об этом прямо и предложи, чем заменить.
+6. В конце дай вердикт и список того, что осталось непроверенным.
+
+## Этап 0. Зафиксируй артефакт
+
+```bash
+shasum -a 256 &lt;app.apk&gt;
+ls -lh &lt;app.apk&gt;
+file &lt;app.apk&gt;
+```
+
+Запиши хэш, размер и дату проверки. Сравни хэш с опубликованным, если он есть.
+Если не совпало, остановись.
+
+## Этап 1. Распакуй
+
+```bash
+mkdir -p audit/apktool audit/jadx audit/raw
+apktool d -f -o audit/apktool &lt;app.apk&gt;
+jadx -d audit/jadx &lt;app.apk&gt;
+unzip -l &lt;app.apk&gt; &gt; audit/unzip-list.txt
+unzip -o &lt;app.apk&gt; -d audit/raw
+aapt2 dump badging &lt;app.apk&gt; &gt; audit/badging.txt 2&gt;/dev/null || true
+apksigner verify --print-certs -v &lt;app.apk&gt; &gt; audit/signature.txt 2&gt;/dev/null || true
+```
+
+Если `apktool` или `jadx` падают на защите, запиши ошибку и продолжай тем, что
+доступно: `unzip`, `strings`, `aapt2`.
+
+## Этап 2. Манифест и поверхность атаки
+
+Из `AndroidManifest.xml` выпиши:
+
+- package, versionName, versionCode, minSdk, targetSdk;
+- все `uses-permission`, особенно `INTERNET`, `READ_SMS`, `ACCESS_FINE_LOCATION`,
+  `READ_CONTACTS`, `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`,
+  `SYSTEM_ALERT_WINDOW`, `REQUEST_INSTALL_PACKAGES`, `BIND_ACCESSIBILITY_SERVICE`;
+- `android:debuggable`, `android:allowBackup`, `android:usesCleartextTraffic`,
+  `networkSecurityConfig`;
+- exported activities, services, receivers и providers;
+- deeplinks и схемы, которые приложение принимает;
+- `queries` и видимость других приложений.
+
+Для каждого опасного разрешения объясни, зачем оно нужно продукту. Если
+объяснения нет, это вопрос к автору, но не признак вируса.
+
+## Этап 3. Подпись
+
+```bash
+apksigner verify --print-certs -v &lt;app.apk&gt;
+```
+
+Запиши SHA-256 сертификата. Для сборки вне магазина самоподпись нормальна.
+Сравни сертификат с тем, что опубликован. Смена сертификата между версиями даёт повод спросить, почему.
+
+## Этап 4. Сторонние SDK и нативные библиотеки
+
+```bash
+find audit/raw/lib -name &quot;*.so&quot; | sort
+ls audit/raw/assets
+```
+
+Ищи известные SDK: Firebase, AppsFlyer, Adjust, Amplitude, Mixpanel, Sentry,
+Bugsnag, Segment, Facebook, VK, Яндекс Метрика, Huawei, Xiaomi. Для каждого
+ответь: он есть, он инициализируется, он отправляет данные наружу.
+
+Проверь `assets/index.android.bundle` и другие бандлы:
+
+```bash
+strings -n 8 audit/raw/assets/*.bundle 2&gt;/dev/null | head -n 200
+```
+
+Hermes-байткод не даёт полного исходника. Строки, URL и имена модулей всё равно
+видны. Не выдавай строку за доказательство выполнения.
+
+## Этап 5. Сеть
+
+Собери все адреса из манифеста, ресурсов, dex и бандлов:
+
+```bash
+grep -rhoE &quot;https?://[a-zA-Z0-9._~:/?#@!$&amp;&#39;()*+,;=%-]+&quot; audit/apktool audit/jadx audit/raw/assets 2&gt;/dev/null | sort -u &gt; audit/urls.txt
+grep -rhoE &quot;\b([a-z0-9-]+\.)+(ru|com|net|io|dev|org|cn)\b&quot; audit/apktool audit/jadx 2&gt;/dev/null | sort -u &gt; audit/domains.txt
+```
+
+Классифицируй каждый домен:
+
+Раздели адреса на пять групп: API банков, к которым относится счёт, публичный
+каталог спецификаций, сервер обновлений, аналитика и крашлитика, всё остальное.
+
+Для Unibank ожидаемая картина: домены банков, публичный каталог
+`ru-banks.github.io` и, если сборка использует OTA, сервер обновлений. Любой
+неизвестный домен, который получает номер телефона, токен, историю операций или
+идентификатор устройства, считается красным флагом.
+
+Отдельно проверь:
+
+- `network_security_config.xml` и `usesCleartextTraffic`;
+- certificate pinning (`CertificatePinner`, `TrustManager`, `sslPinning`,
+  `network_security_config` с `&lt;pin&gt;`);
+- проксирование трафика через третью сторону;
+- отправку данных в query-параметрах и логи.
+
+## Этап 6. Хранилище секретов
+
+```bash
+grep -rliE &quot;SharedPreferences|AsyncStorage|RKStorage|SQLite|sqlite|EncryptedSharedPreferences|KeyStore|Keychain|SecureStore|localStorage&quot; audit/jadx audit/apktool 2&gt;/dev/null
+grep -rliE &quot;console\.log|NSLog|Log\.d\(|Log\.i\(|println&quot; audit/jadx 2&gt;/dev/null | head -n 50
+```
+
+Проверь:
+
+- токены и cookie не лежат в открытом `SharedPreferences`, `AsyncStorage`,
+  SQLite или файлах;
+- пароли, PIN и коды из СМС не сохраняются;
+- `android:allowBackup` не выгружает секреты в облако;
+- в логах нет заголовков авторизации и тел ответов;
+- ключ шифрования каталога может быть в APK по design, но он не должен давать
+  доступ к пользовательским данным.
+
+## Этап 7. Обновления и исполняемый код
+
+Проверь, умеет ли приложение:
+
+- скачивать и исполнять JS, DEX, APK или нативный код;
+- применять OTA-обновления без проверки подписи;
+- принимать команды от банка или каталога как инструкции;
+- ходить на сервер обновлений по HTTP.
+
+Для Unibank: спецификации банков остаются данными. Проверь, что движок
+исполняет фиксированный набор примитивов, а хосты запросов ограничены allowlist
+из спецификации. Если найдено исполнение произвольного кода из каталога, это
+красный флаг.
+
+## Этап 8. Динамика (необязательно)
+
+Только на своём устройстве или эмуляторе, только со своим тестовым аккаунтом.
+Не отключай защиту банка и не перехватывай чужой трафик.
+
+Что смотреть:
+
+- какие соединения открываются при запуске и входе;
+- уходит ли что-то до входа в банк;
+- совпадают ли адреса с результатом статики;
+- не появляется ли телеметрия после действий.
+
+Если pinning не даёт посмотреть трафик, так и напиши: `[не проверено]`. Это
+нормальный результат, а не повод обходить защиту.
+
+## Этап 9. Отчёт
+
+Создай `audit-report.md`:
+
+```markdown
+# Аудит &lt;версия&gt; от &lt;дата&gt;
+
+## Артефакт
+- SHA-256:
+- Размер:
+- Источник:
+- Подпись:
+
+## Манифест
+- package / версия:
+- minSdk / targetSdk:
+- опасные разрешения и объяснение:
+
+## Сеть
+| Домен | Назначение | Кто получает данные | Статус |
+|---|---|---|---|
+
+## Хранилище
+- где лежат токены:
+- где лежат пароли, PIN, коды:
+- логи и бэкапы:
+
+## Обновления
+- механизм:
+- проверка подписи:
+- исполняемый код извне:
+
+## Найдено
+- [факт] ...
+- [предположение] ...
+- [не проверено] ...
+
+## Вердикт
+- Уровень: зелёный / жёлтый / красный
+- Почему:
+- Что исправить:
+- Что осталось проверить человеку:
+```
+
+## Критерии вердикта
+
+**Зелёный.** Все сетевые адреса объяснены: банки и публичный каталог. Нет
+скрытой телеметрии. Секреты в защищённом хранилище. Нет исполняемого кода из
+внешнего источника без подписи. Опасные разрешения объяснены.
+
+**Жёлтый.** Есть аналитика или необъяснённый домен, но данные не выглядят
+пользовательскими. Или часть проверок невозможна из-за обфускации, pinning или
+Hermes. Вердикт: «можно пользоваться с оговорками, нужны ответы автора».
+
+**Красный.** Приложение отправляет токены, номера, историю или идентификатор
+устройства на неизвестный сервер. Хранит секреты в открытом виде. Исполняет
+неподписанный код из сети. Просит лишние разрешения без объяснения. Вердикт: «не
+рекомендую, пока не исправят».
+
+## Чего не делать
+
+- Не называть приложение безопасным на основании отсутствия антивирусных
+  срабатываний.
+- Не считать обфускацию доказательством злого умысла.
+- Не публиковать найденные ключи, токены и персональные данные.
+- Не проверять чужие аккаунты и чужие сборки без разрешения.
+</pre> </div> </div> </section>  <section class="section"> <div class="container"> <div class="section-head reveal"> <h2 class="heading-2">Как читать отчёт</h2> <p class="body-3 text-muted">
+Три уровня опасности.
+</p> </div> <div class="verdict-grid"> <article class="verdict reveal"> <div class="verdict-head"> <span class="dot dot-success" aria-hidden="true"></span> <h3 class="title-1">Зелёный</h3> </div> <p class="body-6">
+Все адреса объяснены: банки и публичный каталог. Скрытой телеметрии
+            нет. Секреты в защищённом хранилище. Неподписанный код из сети не
+            исполняется.
+</p> </article> <article class="verdict reveal" style="--reveal-delay:1"> <div class="verdict-head"> <span class="dot dot-warning" aria-hidden="true"></span> <h3 class="title-1">Жёлтый</h3> </div> <p class="body-6">
+Есть аналитика или необъяснённый домен, но пользовательские данные
+            туда не выглядят отправляемыми. Или часть проверок невозможна из-за
+            обфускации и pinning.
+</p> </article> <article class="verdict reveal" style="--reveal-delay:2"> <div class="verdict-head"> <span class="dot dot-danger" aria-hidden="true"></span> <h3 class="title-1">Красный</h3> </div> <p class="body-6">
+Токены, номера или история уходят на неизвестный сервер. Секреты
+            лежат открыто. Исполняется неподписанный код. Разрешения просят без
+            объяснения.
+</p> </article> </div> </div> </section>  <section class="section"> <div class="container"> <div class="section-head reveal"> <h2 class="heading-2">Что проверить именно в Unibank</h2> <p class="body-3 text-muted">
+Заявленные свойства и способ проверки.
+</p> </div> <div class="grid-2"> <article class="card reveal"> <h3 class="title-1">Нет своего сервера с данными</h3> <p class="body-6">
+Приложение заявляет, что запросы идут в банки и в публичный каталог
+            спецификаций.
+</p> <p class="body-6">
+Проверьте список доменов и то, какие данные уходят на каждый.
+            Неизвестный адрес с токеном даёт красный флаг.
+</p> </article> <article class="card reveal" style="--reveal-delay:1"> <h3 class="title-1">Каталог подписан</h3> <p class="body-6">
+Приложение заявляет, что проверяет подпись Ed25519 и хэш каждого
+            файла спецификации.
+</p> <p class="body-6">
+Проверьте, есть ли проверка подписи в коде, что происходит при
+            неверной подписи и можно ли подменить каталог.
+</p> </article> <article class="card reveal"> <h3 class="title-1">Спецификации остаются данными</h3> <p class="body-6">
+Приложение заявляет, что банк описывается JSON, а движок исполняет
+            фиксированный набор примитивов.
+</p> <p class="body-6">
+Проверьте, нет ли исполнения произвольного JS, DEX или нативного кода
+            из каталога, и ограничены ли хосты allowlist.
+</p> </article> <article class="card reveal" style="--reveal-delay:1"> <h3 class="title-1">Секреты в защищённом хранилище</h3> <p class="body-6">
+Приложение заявляет, что токены лежат в Keychain или Keystore,
+            пароли не сохраняются, а кэш удаляется без потери доступа.
+</p> <p class="body-6">
+Проверьте, нет ли токенов в AsyncStorage, SQLite, логах и бэкапах.
+</p> </article> </div> </div> </section>  <section class="section-tight"> <div class="container" style="max-width: 900px"> <div class="section-head reveal"> <h2 class="heading-3">Границы методики</h2> </div> <div class="grid-2"> <div class="card reveal"> <h3 class="title-1">Что ИИ обычно пропускает</h3> <ul class="check-list" style="margin-top: var(--u-3)"> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"></path> </svg> Нативный код и обфускацию.</li> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"></path> </svg> Логику на стороне сервера банка.</li> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"></path> </svg> Байткод Hermes без полного исходника.</li> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"></path> </svg> Ложные совпадения в строках и минифицированном коде.</li> </ul> </div> <div class="card reveal" style="--reveal-delay:1"> <h3 class="title-1">Что остаётся человеку</h3> <ul class="check-list" style="margin-top: var(--u-3)"> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path> </svg> Сверить каждый домен с банком и владельцем.</li> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path> </svg> Проверить поведение на своём тестовом аккаунте.</li> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path> </svg> Прочитать отчёт целиком, а не только вердикт.</li> <li><svg class="icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path> </svg> Решить, приемлем ли остаточный риск.</li> </ul> </div> </div> <div class="note note-warning reveal" style="margin-top: var(--u-6)"> <svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"></path> </svg> <p class="body-6">
+Проверяйте только свои сборки и свои аккаунты. Не перехватывайте чужой
+          трафик, не обходите защиту банка и не публикуйте свои ключи и
+          персональные данные. Динамический разбор может нарушать условия
+          обслуживания банка: решение принимаете вы.
+</p> </div> </div> </section>  <section class="section"> <div class="container" style="max-width: 900px"> <div class="section-head reveal"> <h2 class="heading-3">Вопросы о проверке</h2> </div> <div class="faq"> <details class="faq-item"> <summary> Можно ли проверить приложение без живого аккаунта? <svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"></path> </svg> </summary> <p class="faq-answer body-3">Да. Статический разбор показывает разрешения, сетевые адреса, сторонние SDK, способ хранения секретов и механизм обновлений. Динамическая проверка с реальным входом добавляет уверенности, но требует своего аккаунта и отдельного устройства.</p> </details><details class="faq-item"> <summary> Заменит ли такая проверка антивирус? <svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"></path> </svg> </summary> <p class="faq-answer body-3">Нет. Антивирус ищет известные сигнатуры, а этот разбор отвечает на вопрос «куда уходят данные и что приложение делает с секретами». Это разные проверки, и лучше делать обе.</p> </details><details class="faq-item"> <summary> Что делать, если агент с ИИ ошибся? <svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"></path> </svg> </summary> <p class="faq-answer body-3">Проверять вывод по артефактам: строка в dex, домен в манифесте, файл конфигурации. Если доказательства нет, вывод помечается как предположение. Спорные места лучше показать второму человеку или второму агенту с другим промптом.</p> </details><details class="faq-item"> <summary> Нужно ли для этого публиковать исходный код? <svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"></path> </svg> </summary> <p class="faq-answer body-3">Нет. APK содержит манифест, ресурсы, байткод и нативные библиотеки. Этого достаточно, чтобы проверить сеть, хранилище и обновления. Исходный код упрощает разбор, но не заменяет проверку собранного артефакта.</p> </details> </div> </div> </section> <section class="cta container reveal"> <h2 class="heading-2">Проверьте сборку сами</h2> <p class="body-3">
+Скачайте промпт, откройте агента в пустой папке и получите отчёт с доказательствами.
+</p> <div class="hero-actions" style="justify-content: center"> <a class="btn btn-primary" href="/apk-audit-prompt.md" download>
+Скачать промпт
+<svg class="icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M222,144v64a6,6,0,0,1-6,6H40a6,6,0,0,1-6-6V144a6,6,0,0,1,12,0v58H210V144a6,6,0,0,1,12,0Zm-98.24,4.24a6,6,0,0,0,8.48,0l40-40a6,6,0,0,0-8.48-8.48L134,129.51V32a6,6,0,0,0-12,0v97.51L92.24,99.76a6,6,0,0,0-8.48,8.48Z"></path> </svg> </a> <a class="link body-2" href="/#download">
+Скачать приложение
+<svg class="icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">  <path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"></path> </svg> </a> </div> </section>  </main> <footer class="footer"> <div class="container"> <div class="footer-top"> <div class="footer-brand"> <a class="brand" href="/" aria-label="Unibank, на главную"> <img src="/brand/app-icon-64.webp" width="30" height="30" alt=""> <span>Unibank</span> </a> <p class="body-6 text-muted">
+Неофициальный клиент для своих счетов. Не связан с банками и не
+          поддерживается ими.
+</p> </div> <div class="footer-cols"> <div class="footer-col"> <p class="caption-4 text-faint">Продукт</p> <a href="/#vozmozhnosti">Возможности</a> <a href="/#download">Скачать</a> <a href="/security/">Проверка безопасности</a> </div> <div class="footer-col"> <p class="caption-4 text-faint">Проект</p> <a href="/add-bank/">Как добавить банк</a> <a href="https://github.com/ru-banks/catalog" rel="noopener">Каталог банков</a> <a href="https://github.com/ru-banks/catalog/blob/main/docs/spec-v1.md" rel="noopener">Язык спецификаций</a> </div> <div class="footer-col"> <p class="caption-4 text-faint">Документы</p> <a href="/privacy/">Конфиденциальность</a> <a href="/terms/">Условия использования</a> <a href="/disclaimer/">Отказ от ответственности</a> </div> </div> </div> <div class="footer-bottom"> <p class="caption-5">© 2026 Unibank. Логотипы и названия банков принадлежат их владельцам.</p> <p class="caption-5">Сделано для себя. Доступно всем.</p> </div> </div> </footer> <script type="module">const c=document.querySelector("[data-menu-toggle]"),o=document.querySelector("[data-menu]"),u=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(c&&o){let e=!1,s=null;const a=()=>Array.from(o.querySelectorAll("a[href], button")).filter(t=>t.offsetParent!==null),r=()=>{e=!0,s=document.activeElement,o.dataset.open="true",o.removeAttribute("inert"),c.setAttribute("aria-expanded","true"),c.setAttribute("aria-label","Закрыть меню"),document.body.classList.add("menu-open"),window.setTimeout(()=>a()[0]?.focus(),u?0:80)},n=(t=!0)=>{e=!1,o.dataset.open="false",o.setAttribute("inert",""),c.setAttribute("aria-expanded","false"),c.setAttribute("aria-label","Открыть меню"),document.body.classList.remove("menu-open"),t&&s?.focus()};c.addEventListener("click",()=>e?n():r()),o.querySelectorAll("[data-menu-link]").forEach(t=>{t.addEventListener("click",()=>n(!1))}),document.addEventListener("keydown",t=>{if(!e)return;if(t.key==="Escape"){t.preventDefault(),n();return}if(t.key!=="Tab")return;const l=a();if(!l.length)return;const f=l[0],m=l[l.length-1];t.shiftKey&&document.activeElement===f?(t.preventDefault(),m.focus()):!t.shiftKey&&document.activeElement===m&&(t.preventDefault(),f.focus())}),window.matchMedia("(min-width: 1025px)").addEventListener("change",t=>{t.matches&&e&&n(!1)})}const d=document.querySelectorAll(".reveal");if(u)d.forEach(e=>e.classList.add("is-visible"));else if("IntersectionObserver"in window){const e=new IntersectionObserver(s=>{s.forEach(a=>{a.isIntersecting&&(a.target.classList.add("is-visible"),e.unobserve(a.target))})},{threshold:.12,rootMargin:"0px 0px -8% 0px"});d.forEach(s=>e.observe(s))}else d.forEach(e=>e.classList.add("is-visible"));const p=document.querySelector("[data-tagline]");if(p){const e=Array.from(p.querySelectorAll(".word"));if(u)e.forEach(s=>s.classList.add("is-on"));else{let s=!1;const a=()=>{s=!1;const n=window.innerHeight*.82;for(const i of e){if(i.classList.contains("is-on"))continue;i.getBoundingClientRect().top<n&&i.classList.add("is-on")}},r=()=>{s||(s=!0,window.requestAnimationFrame(a))};window.addEventListener("scroll",r,{passive:!0}),window.addEventListener("resize",r,{passive:!0}),r()}}document.querySelectorAll("[data-copy]").forEach(e=>{const s=e.getAttribute("data-copy"),a=s?document.getElementById(s):null;a&&e.addEventListener("click",async()=>{const r=a.textContent??"",n=e.querySelector("[data-copy-status]");try{await navigator.clipboard.writeText(r),e.dataset.copied="true",e.setAttribute("aria-label","Скопировано"),n&&(n.textContent="Текст скопирован"),window.setTimeout(()=>{e.dataset.copied="false",e.setAttribute("aria-label","Скопировать текст")},2400)}catch{const i=window.getSelection(),t=document.createRange();t.selectNodeContents(a),i?.removeAllRanges(),i?.addRange(t),e.dataset.copied="false",e.setAttribute("aria-label","Текст выделен, скопируйте вручную"),n&&(n.textContent="Не удалось скопировать. Текст выделен, скопируйте вручную.")}})});</script> </body> </html>
