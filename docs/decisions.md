@@ -235,3 +235,13 @@ Geist заменён на Manrope.**
   `TEAMID`: её заменяют на Team ID Apple Developer. GitHub Pages не отдаёт
   `application/json` для файла без расширения, поэтому проверка AASA требует
   хостинга с `_headers`/`vercel.json` (Cloudflare Pages или Vercel).
+
+### Обновление того же дня: ящик создан
+
+Ящик `info@unibank.dev` заведён: бесплатная пересылка ImprovMX, двое MX
+(`mx1`/`mx2.improvmx.com`) и SPF в DNS Sav, письма приходят на
+`kz.unibank@gmail.com`; тестовое письмо прошло. Контакт в карточке Google Play
+заменён на `info@unibank.dev`. Подробности и альтернативы — ADR-0086 в
+репозитории приложения. Ограничение: бесплатный тариф только принимает письма,
+отвечать «от имени» `info@` нельзя.
+

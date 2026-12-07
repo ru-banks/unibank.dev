@@ -47,7 +47,8 @@
 - Публичный каталог банков `ru-banks/catalog`: только исходящие ссылки.
 - Хостинг статики: GitHub Pages в репозитории `ru-banks/unibank.dev`, ветка
   `gh-pages`. Домен и DNS описаны в `docs/architecture.md`.
-- Почта `hello@unibank.dev`: `mailto:`, без серверной формы.
+- Почта `info@unibank.dev`: `mailto:`, без серверной формы; пересылается в
+  `kz.unibank@gmail.com` (ImprovMX, бесплатный тариф, только приём).
 
 ## Ограничения
 

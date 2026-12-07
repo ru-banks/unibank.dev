@@ -185,7 +185,9 @@ CSP не задаётся: Astro вставляет инлайновый скр�
 - домен: `unibank.dev`, файл `public/CNAME`;
 - HTTPS выдаёт GitHub Pages.
 
-DNS у регистратора:
+DNS у регистратора Sav.com (его DNS работает на сети Cloudflare, поэтому
+неймсерверы выглядят как `<name>.ns.cloudflare.com`; в личном аккаунте
+Cloudflare зоны нет):
 
 ```
 A     @    185.199.108.153
@@ -197,7 +199,14 @@ AAAA  @    2606:50c0:8001::153
 AAAA  @    2606:50c0:8002::153
 AAAA  @    2606:50c0:8003::153
 CNAME www  ru-banks.github.io
+MX    @    10 mx1.improvmx.com
+MX    @    20 mx2.improvmx.com
+TXT   @    v=spf1 include:spf.improvmx.com ~all
 ```
+
+Почта: `info@unibank.dev` и catch-all `*@unibank.dev` пересылаются в
+`kz.unibank@gmail.com` бесплатным тарифом ImprovMX (только приём). Сайт живёт
+на GitHub Pages, SSL/DDoS-прокси Sav включены.
 
 Парковочные записи домена нужно удалить. GitHub Pages проверяет DNS после
 сохранения custom domain.
