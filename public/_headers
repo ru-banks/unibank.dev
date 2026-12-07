@@ -5,3 +5,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json

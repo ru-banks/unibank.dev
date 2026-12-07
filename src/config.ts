@@ -6,7 +6,7 @@ export const SITE = {
     'Unibank показывает счета, карты и операции из разных банков в одном приложении. Сессии и данные остаются на вашем устройстве.',
   // Единственный ящик, который читает владелец проекта. Он же указан
   // в политике конфиденциальности и в карточках магазинов приложений.
-  email: 'kz.unibank@gmail.com',
+  email: 'info@unibank.dev',
   links: {
     catalog: 'https://github.com/ru-banks/catalog',
     catalogIssues: 'https://github.com/ru-banks/catalog/issues/new',

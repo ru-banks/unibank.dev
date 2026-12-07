@@ -40,6 +40,8 @@ pnpm check    # astro check
 | Что | Где |
 |---|---|
 | Ссылки на сборки, почта, домен | `src/config.ts` |
+| Team ID Apple для Universal Links | `public/.well-known/apple-app-site-association` |
+| Отпечатки ключей Android для App Links | `public/.well-known/assetlinks.json` |
 | Вопросы и ответы, список банков | `src/content.ts` |
 | Тексты лендинга | `src/pages/index.astro` |
 | Страница добавления банка | `src/pages/add-bank.astro` |
