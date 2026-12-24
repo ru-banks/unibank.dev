@@ -183,6 +183,7 @@ CSP не задаётся: Astro вставляет инлайновый скр�
 - публикация: ветка `gh-pages`, в неё кладётся содержимое `dist`;
 - сборка: Node 24, pnpm 12, `pnpm build`;
 - домен: `unibank.dev`, файл `public/CNAME`;
+- App Links: `public/.well-known/assetlinks.json` (отпечатки Play-, upload- и debug-ключей) копируется в `dist` как есть;
 - HTTPS выдаёт GitHub Pages.
 
 DNS у регистратора Sav.com (его DNS работает на сети Cloudflare, поэтому
